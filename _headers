@@ -1,0 +1,23 @@
+# Cabeçalhos HTTP para Cloudflare Pages e Netlify (os dois leem este arquivo).
+# Em outra hospedagem, configure o equivalente no servidor.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# CSS e JS: 1 dia de cache. Os nomes dos arquivos não mudam a cada versão,
+# então um cache mais longo faria visitantes verem a versão antiga depois de
+# uma atualização. Se quiser cache longo, mude o nome (style.v2.css) a cada deploy.
+/css/*
+  Cache-Control: public, max-age=86400
+
+/js/*
+  Cache-Control: public, max-age=86400
+
+# Imagens mudam pouco: 30 dias
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/favicon.svg
+  Cache-Control: public, max-age=2592000

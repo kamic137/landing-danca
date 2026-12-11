@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- .js: há JavaScript (menu lateral, FAQ fechado, carrosséis). .fx: animações de entrada ligadas.
+       Sem JS ou sem IntersectionObserver, todo o conteúdo aparece normalmente. Mesmo padrão dos modelos S.A.I.F.A.
+       Tela de carregamento: só na primeira página vista na sessão. Sai quando a página termina
+       de carregar, fica no mínimo 0,5 s (para não piscar) e no máximo 2 s (mesmo que algo demore). -->
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      if ('IntersectionObserver' in window) raiz.classList.add('fx');
+      var jaViu = false;
+      try {
+        jaViu = sessionStorage.getItem('tela-vista') === '1';
+        sessionStorage.setItem('tela-vista', '1');
+      } catch (erro) {}
+      if (jaViu) {
+        raiz.classList.add('pronto', 'sem-carregador');
+        return;
+      }
+      raiz.classList.add('carregando');
+      var inicio = Date.now();
+      var liberada = false;
+      function liberar() {
+        if (liberada) return;
+        liberada = true;
+        setTimeout(function () {
+          raiz.classList.remove('carregando');
+          raiz.classList.add('pronto');
+        }, Math.max(0, 500 - (Date.now() - inicio)));
+      }
+      setTimeout(liberar, 2000);
+      window.addEventListener('load', liberar);
+    })();
+  </script>
+
+  <!-- ============================================================
+       SEO BÁSICO
+       Troque tudo que estiver entre [ ] antes de publicar.
+       ============================================================ -->
+  <title>[NOME DA DANÇARINA] | Aulas de samba, forró e funk em [CIDADE]</title>
+  <meta name="description" content="Aulas de samba, forró e funk em [CIDADE/REGIÃO], particulares e em grupo, e coreografias para casamentos e debutantes. Agende sua aula experimental." />
+  <meta name="theme-color" content="#0F0F10" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://[SEU-DOMINIO.com.br]/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <!-- [PREENCHER: gerar um apple-touch-icon.png 180x180 e descomentar]
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" /> -->
+
+  <!-- ============================================================
+       OPEN GRAPH / PRÉVIA DE LINK (WhatsApp, Instagram, Facebook)
+       img/og-image.jpg (1200x630) já está pronta. O endereço precisa ser absoluto:
+       troque [SEU-DOMINIO.com.br] pelo domínio real.
+       ============================================================ -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="[NOME DA DANÇARINA]" />
+  <meta property="og:title" content="[NOME DA DANÇARINA] | Aulas de samba, forró e funk em [CIDADE]" />
+  <meta property="og:description" content="Aulas de samba, forró e funk, particulares e em grupo, coreografias para casamentos e debutantes e apresentações. Agende pelo WhatsApp." />
+  <meta property="og:url" content="https://[SEU-DOMINIO.com.br]/" />
+  <meta property="og:image" content="https://[SEU-DOMINIO.com.br]/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="[NOME DA DANÇARINA] dançando no palco" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[NOME DA DANÇARINA] | Aulas de samba, forró e funk em [CIDADE]" />
+  <meta name="twitter:description" content="Aulas de samba, forró e funk, particulares e em grupo, coreografias para casamentos e debutantes e apresentações." />
+  <meta name="twitter:image" content="https://[SEU-DOMINIO.com.br]/img/og-image.jpg" />
+
+  <!-- Dados estruturados: ajudam o Google a entender quem é a artista e onde atende -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "[NOME DA DANÇARINA]",
+    "jobTitle": "Dançarina e professora de dança",
+    "url": "https://[SEU-DOMINIO.com.br]/",
+    "image": "https://[SEU-DOMINIO.com.br]/img/og-image.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "[CIDADE]",
+      "addressRegion": "[UF]",
+      "addressCountry": "BR"
+    },
+    "knowsAbout": ["Samba no pé", "Samba de gafieira", "Forró", "Funk", "Axé", "Zouk"],
+    "sameAs": [
+      "https://www.instagram.com/[USUARIO]",
+      "https://www.tiktok.com/@[USUARIO]",
+      "https://www.youtube.com/@[CANAL]"
+    ]
+  }
+  </script>
+
+  <!-- ============================================================
+       MEDIÇÃO (opcional)
+       O js/script.js já registra cada clique de WhatsApp como o evento
+       "clique_whatsapp", com a seção de onde veio e o tipo de mensagem.
+       Para ver os números, cole aqui o código do Google Analytics 4
+       (troque G-XXXXXXX pelo seu ID) e/ou o código base do Pixel da Meta:
+       <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+       <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-XXXXXXX');</script>
+       ============================================================ -->
+
+  <!-- ============================================================
+       FONTES (Google Fonts)
+       Plus Jakarta Sans: títulos e interface (sans geométrica, pesos 400 a 800)
+       Instrument Serif (itálico): palavras de destaque dentro dos títulos (<em>)
+       Para trocar: altere os dois links abaixo e as variáveis --fonte-* no css/style.css.
+       Dica de performance: dá para hospedar os .woff2 no próprio domínio,
+       como nos modelos S.A.I.F.A. (pasta /fonts + @font-face + preload).
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Carregada sem bloquear a página: as fontes reserva calibradas seguram o layout até ela chegar -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" /></noscript>
+
+  <!-- Foto do hero: é a maior imagem da primeira tela, então o navegador já começa a baixar -->
+  <link rel="preload" as="image" href="img/professora.webp" imagesrcset="img/professora-720.webp 720w, img/professora.webp 1200w" imagesizes="(min-width: 900px) 40vw, 62vw" fetchpriority="high" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- =====================================================================
+       TELA DE CARREGAMENTO
+       Só aparece com JavaScript e só na primeira página vista na sessão (o
+       script do <head> controla). Nome da marca e uma linha que se enche;
+       depois a tela sobe como uma cortina e o hero começa a animação de
+       entrada. Para tirar: apague este bloco.
+       ===================================================================== -->
+  <div class="carregador" aria-hidden="true">
+    <p class="carregador-nome">[Nome Artístico]</p>
+    <span class="carregador-linha"><span></span></span>
+  </div>
+
+  <!-- Ícones (sprite SVG). Use com <svg class="ico"><use href="#i-nome"/></svg>.
+       Os de marca (WhatsApp, Instagram, TikTok, YouTube) são desenhados aqui; os de interface
+       vêm do Lucide (https://lucide.dev, licença ISC), copiados para não depender de script. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8.1 8.1 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5z"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></g></symbol>
+    <symbol id="i-clapperboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></g></symbol>
+    <symbol id="i-user-round" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></g></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></g></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></g></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></g></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></g></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></g></symbol>
+    <symbol id="i-monitor-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /> <path d="M12 17v4" /> <path d="M8 21h8" /> <rect x="2" y="3" width="20" height="14" rx="2" /></g></symbol>
+    <symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M15 3v18" /> <path d="m8 9 3 3-3 3" /></g></symbol>
+    <symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M15 3v18" /> <path d="m10 15-3-3 3-3" /></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></g></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></g></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></g></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></g></symbol>
+    <symbol id="i-circle-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></g></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></g></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></g></symbol>
+    <symbol id="i-navigation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11" /></g></symbol>
+  </svg>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- =====================================================================
+       SEÇÃO: HEADER / NAVEGAÇÃO
+       Pílula flutuante com vidro fosco. Links no centro (telas largas), botão
+       de agendamento e o botão que abre o menu lateral (js/script.js, bloco 3).
+       Para adicionar um link: duplique um <li> aqui E no menu lateral abaixo.
+       ===================================================================== -->
+  <header class="topo" id="topo">
+    <div class="topo-pilula">
+      <a href="#inicio" class="marca">
+        <!-- [PREENCHER: nome artístico ou logotipo em SVG/PNG]. Se virar imagem, use alt="[Nome], voltar ao início" -->
+        <span class="marca-nome">[Nome Artístico]</span><span class="sr-only">, voltar ao início</span>
+      </a>
+
+      <nav class="menu" id="menuPrincipal" aria-label="Seções da página">
+        <ul class="menu-lista">
+          <li><a href="#modalidades">Modalidades</a></li>
+          <li><a href="#turmas">Turmas e horários</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <div class="topo-acoes">
+        <a href="#contato" class="btn btn-primario btn-compacto topo-cta" data-wa="agendar">Aula experimental</a>
+        <button type="button" class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menuLateral" aria-label="Abrir menu">
+          <span class="menu-botao-linhas" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- === FIM: HEADER === -->
+
+
+  <!-- =====================================================================
+       MENU LATERAL (vidro, à direita)
+       Painel de vidro fosco que desce do botão de menu, no canto direito, com
+       a altura do próprio conteúdo. Dois estados: aberto (com textos, sobre um
+       fundo escurecido) e recolhido (trilho só com ícones, sem travar a página).
+       Um destaque de vidro desliza até o link sob o mouse e volta para a seção
+       atual (js/script.js, bloco 3).
+       Os links repetem as seções da página: ao criar uma seção nova, inclua aqui.
+       ===================================================================== -->
+  <div class="lateral-fundo" id="lateralFundo" aria-hidden="true"></div>
+
+  <aside class="lateral" id="menuLateral" data-estado="fechada" aria-label="Menu">
+    <div class="lateral-miolo">
+      <div class="lateral-topo">
+        <span class="lateral-avatar">
+          <!-- Foto quadrada pequena (160x160) recortada da foto do hero -->
+          <img src="img/avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
+          <span class="lateral-status" aria-hidden="true"></span>
+        </span>
+        <span class="lateral-rotulo lateral-perfil-texto">
+          <strong>[Nome Artístico]</strong>
+          <span>Professora em <span class="ph">[CIDADE/REGIÃO]</span></span>
+        </span>
+        <button type="button" class="lateral-botao" data-lateral="alternar" aria-label="Recolher menu">
+          <svg class="ico-recolher" aria-hidden="true"><use href="#i-panel-right-close"/></svg>
+          <svg class="ico-expandir" aria-hidden="true"><use href="#i-panel-right-open"/></svg>
+        </button>
+        <button type="button" class="lateral-botao lateral-fechar" data-lateral="fechar" aria-label="Fechar menu">
+          <svg aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <nav class="lateral-nav" aria-label="Seções da página no menu lateral">
+        <ul class="lateral-lista">
+          <li>
+            <a href="#modalidades" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+              <span class="lateral-rotulo">Modalidades</span>
+            </a>
+          </li>
+          <li class="lateral-grupo">
+            <a href="#turmas" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-calendar-days"/></svg></span>
+              <span class="lateral-rotulo">Turmas e horários</span>
+            </a>
+            <button type="button" class="lateral-abre" aria-expanded="false" aria-controls="subTurmas" aria-label="Mostrar itens de Turmas e horários">
+              <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <ul class="lateral-sub" id="subTurmas">
+              <li><a href="#turmas">Turmas da semana</a></li>
+              <li><a href="#locais">Onde eu atendo</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#depoimentos" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-message-circle"/></svg></span>
+              <span class="lateral-rotulo">Depoimentos</span>
+            </a>
+          </li>
+          <li class="lateral-grupo">
+            <a href="#portfolio" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-clapperboard"/></svg></span>
+              <span class="lateral-rotulo">Portfólio</span>
+            </a>
+            <button type="button" class="lateral-abre" aria-expanded="false" aria-controls="subPortfolio" aria-label="Mostrar itens de Portfólio">
+              <svg aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <!-- Estes links já abrem o portfólio com o filtro escolhido (data-filtro-link) -->
+            <ul class="lateral-sub" id="subPortfolio">
+              <li><a href="#portfolio" data-filtro-link="apresentacoes">Apresentações</a></li>
+              <li><a href="#portfolio" data-filtro-link="aulas">Aulas</a></li>
+              <li><a href="#portfolio" data-filtro-link="bastidores">Bastidores</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#sobre" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-user-round"/></svg></span>
+              <span class="lateral-rotulo">Sobre</span>
+            </a>
+          </li>
+          <li>
+            <a href="#duvidas" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-circle-help"/></svg></span>
+              <span class="lateral-rotulo">Dúvidas</span>
+            </a>
+          </li>
+          <li>
+            <a href="casamentos.html" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+              <span class="lateral-rotulo">Casamentos e debutantes</span>
+              <svg class="lateral-seta" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Card de destaque: leva ao agendamento -->
+      <a href="#contato" class="lateral-card" data-wa="agendar">
+        <span class="lateral-card-texto lateral-rotulo">
+          <span class="lateral-card-sobre">Primeira aula</span>
+          <strong>Aula experimental</strong>
+          <span class="lateral-card-acao">Agendar <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+        </span>
+        <img src="img/professora-400.webp" alt="" width="400" height="631" loading="lazy" decoding="async">
+      </a>
+
+      <ul class="lateral-rodape">
+        <li>
+          <a href="https://www.instagram.com/[USUARIO]" target="_blank" rel="noopener noreferrer" class="lateral-social">
+            <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+            <span class="lateral-rotulo">Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contato" class="lateral-social" data-wa="padrao">
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span class="lateral-rotulo">WhatsApp</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+  <!-- === FIM: MENU LATERAL === -->
+
+  <main id="conteudo">
+
+    <!-- =====================================================================
+         SEÇÃO: HERO
+         Três camadas: a palavra gigante ao fundo, a foto recortada da professora
+         na frente dela e o texto por cima. A luz vinho e os reflexos azul gelo
+         ficam em .hero-palco. O JS (bloco 10) move as camadas em velocidades
+         diferentes ao rolar e ao mexer o mouse (desligado com "reduzir movimento").
+         ===================================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero-palco" aria-hidden="true"></div>
+
+      <!-- Palavra gigante ao fundo (decorativa). Pode virar o nome artístico,
+           desde que seja curto (até 6 ou 7 letras), para caber na largura da tela. -->
+      <p class="hero-marca" aria-hidden="true"><span>dança</span></p>
+
+      <!-- Foto recortada: WebP com fundo transparente. Para trocar, exporte o recorte
+           em 1200 e 720 px de largura, mantendo o fundo transparente e a base esfumada. -->
+      <div class="hero-foto">
+        <img src="img/professora.webp" srcset="img/professora-720.webp 720w, img/professora.webp 1200w" sizes="(min-width: 900px) 40vw, 62vw" width="1200" height="1894" alt="[NOME DA DANÇARINA], dançarina e professora de dança" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="hero-base container">
+        <div class="hero-texto">
+          <!-- O que ela ensina e onde: visível em todos os tamanhos de tela -->
+          <p class="sobretitulo hero-sobre"><span>Aulas de samba, forró e funk em <span class="ph">[CIDADE/REGIÃO]</span></span></p>
+          <h1 class="hero-titulo" id="hero-titulo">
+            <span>Seu corpo tem</span>
+            <span>muito a <em>dizer.</em></span>
+          </h1>
+          <p class="hero-sub">
+            Aulas de samba, forró e funk para todos os níveis, coreografias para casamentos
+            e debutantes e apresentações para eventos. Do primeiro passo até a pista, no seu tempo.
+          </p>
+          <div class="hero-acoes">
+            <a href="#contato" class="btn btn-primario" data-wa="agendar">
+              <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Agendar aula experimental
+            </a>
+            <!-- Segundo público (noivos e debutantes): página própria, com orçamento -->
+            <a href="casamentos.html" class="btn btn-secundario">
+              <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
+              Coreografia para casamento
+            </a>
+          </div>
+          <!-- O que a pessoa ganha ao clicar: tira o risco da primeira aula -->
+          <ul class="hero-garantias">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Primeira aula <span class="ph">[gratuita ou R$ 00]</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span class="ph">[60]</span> minutos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Não precisa saber dançar</li>
+          </ul>
+        </div>
+
+        <!-- Assinatura na base da foto: nome + especialidade -->
+        <div class="hero-assinatura">
+          <p class="hero-nome">[Nome Artístico]</p>
+          <p class="hero-local">Dançarina e professora em <span class="ph">[CIDADE/REGIÃO]</span></p>
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: HERO === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: FAIXA DE PROVA
+         Logo abaixo do hero, para a confiança vir cedo: nota do Google e números.
+         Use só dados reais. Número pequeno ou incerto atrapalha mais do que ajuda:
+         nesse caso, apague o bloco inteiro dele.
+         ===================================================================== -->
+    <section class="faixa-prova" aria-label="Em números">
+      <div class="container faixa-prova-grade">
+        <!-- Nota do Google: use só se ela tiver avaliações reais. Se não tiver, apague este <a>. -->
+        <a class="nota-google" href="[LINK DO PERFIL NO GOOGLE]" target="_blank" rel="noopener noreferrer">
+          <span class="nota-estrelas" aria-hidden="true">★★★★★</span>
+          <span><strong><span class="ph">[4,9]</span></strong> no Google, <span class="ph">[00]</span> avaliações</span>
+        </a>
+        <dl class="numeros" data-reveal-group>
+          <div><dt>anos de dança</dt><dd><span class="ph">[00]</span></dd></div>
+          <div><dt>alunos atendidos</dt><dd><span class="ph">[000]</span></dd></div>
+          <div><dt>coreografias para eventos</dt><dd><span class="ph">[00]</span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <!-- === FIM: FAIXA DE PROVA === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: PARA QUEM NUNCA DANÇOU (SPOTLIGHT)
+         Bloco largo de destaque: palavra editorial gigante ao fundo, o relato
+         iluminado no centro, o texto na base à esquerda e o botão à direita.
+         Responde logo no começo à barreira mais comum: "não sei dançar, tenho vergonha".
+         ===================================================================== -->
+    <section class="spotlight" id="iniciantes" aria-labelledby="iniciantes-titulo">
+      <div class="container">
+        <div class="spotlight-palco" data-reveal>
+          <p class="spotlight-fundo" aria-hidden="true">primeira aula</p>
+
+          <!-- Depoimento de EXEMPLO: troque por um relato real de alguém que começou do zero -->
+          <figure class="spotlight-relato">
+            <blockquote>
+              <p>Cheguei sem saber sambar nem dar dois passos de forró. Hoje é a hora da semana que eu mais espero.</p>
+            </blockquote>
+            <figcaption>
+              <span class="avatar">
+                <!-- <img src="img/depo-iniciante.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"> -->
+                <svg aria-hidden="true"><use href="#i-user-round"/></svg>
+              </span>
+              <span class="relato-autor">
+                <strong><span class="ph">[Nome da aluna]</span></strong>
+                <span>Começou do zero em <span class="ph">[ano]</span></span>
+              </span>
+            </figcaption>
+          </figure>
+
+          <div class="spotlight-base">
+            <div class="spotlight-texto">
+              <h2 class="spotlight-titulo" id="iniciantes-titulo">Nunca dançou? A primeira aula é <em>pensada para isso.</em></h2>
+              <p>
+                Sem coreografia difícil e sem plateia. Você aprende a pegar o ritmo, a contar a música
+                e os primeiros passos do samba e do forró no seu tempo, numa turma do zero ou em aula particular.
+              </p>
+            </div>
+            <a href="#contato" class="btn btn-primario" data-wa="agendar">
+              <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Agendar aula experimental
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: PARA QUEM NUNCA DANÇOU === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: MODALIDADES E SERVIÇOS (VITRINE)
+         Carrossel com rolagem lateral (setas no topo, js/script.js, bloco 11).
+         Turmas vêm primeiro: são a porta de entrada e conversam com a faixa
+         "Nunca dançou?". Cada serviço é um <article class="servico cartao">.
+         Para adicionar um novo, duplique um article inteiro e ajuste selo, título,
+         texto, lista, preço e a ação no rodapé do card.
+         data-wa="experimental" para aulas, data-wa="orcamento" para eventos;
+         data-wa-servico é o nome que vai na mensagem do WhatsApp.
+         ===================================================================== -->
+    <section class="secao modalidades" id="modalidades" aria-labelledby="modalidades-titulo">
+      <div class="container">
+        <div class="cabeca-secao cabeca-linha" data-reveal>
+          <div>
+            <p class="sobretitulo">Modalidades</p>
+            <h2 class="titulo-secao" id="modalidades-titulo">Escolha como quer <em>dançar</em></h2>
+            <p>Da primeira aula da sua vida à coreografia da festa, cada formato tem um ritmo próprio.</p>
+          </div>
+          <div class="vitrine-controles" data-vitrine="vitrineServicos">
+            <button type="button" class="botao-redondo botao-contorno" data-direcao="-1" aria-controls="vitrineServicos" aria-label="Modalidade anterior"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <span class="vitrine-contador" aria-hidden="true"><b>01</b> / 04</span>
+            <button type="button" class="botao-redondo botao-contorno" data-direcao="1" aria-controls="vitrineServicos" aria-label="Próxima modalidade"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="vitrine" id="vitrineServicos" tabindex="0" role="region" aria-label="Modalidades (role para o lado para ver todas)">
+        <div class="vitrine-trilho" data-reveal-group>
+
+          <!-- Serviço: Turmas em grupo (a ação leva à grade de turmas, para escolher dia e horário) -->
+          <article class="servico cartao">
+            <span class="selo selo-cheio">Turma aberta</span>
+            <h3>Turmas em grupo</h3>
+            <p class="cartao-texto">Turmas regulares de samba, forró e funk, separadas por nível, com a energia de dançar junto e evolução semana a semana.</p>
+            <ul class="servico-lista">
+              <li>Uma ou duas aulas por semana</li>
+              <li>Turmas iniciantes e intermediárias</li>
+              <li>Aula experimental <span class="ph">[gratuita ou valor]</span></li>
+            </ul>
+            <div class="cartao-base">
+              <p class="servico-preco"><span>a partir de</span> <strong><span class="ph">R$ [00]</span></strong> <span class="preco-unidade">por mês</span></p>
+            </div>
+            <a href="#turmas" class="cartao-acao">
+              <span>Ver turmas e horários</span>
+              <span class="botao-redondo" aria-hidden="true"><svg><use href="#i-arrow-down"/></svg></span>
+            </a>
+          </article>
+
+          <!-- Serviço: Aulas particulares -->
+          <article class="servico cartao">
+            <span class="selo">No seu ritmo</span>
+            <h3>Aulas particulares</h3>
+            <p class="cartao-texto">Aula individual no seu ritmo, com foco no que você quer: soltar o corpo, aprender um estilo ou preparar uma apresentação.</p>
+            <ul class="servico-lista">
+              <li>Aulas de <span class="ph">[60]</span> minutos</li>
+              <li>No estúdio, a domicílio ou online</li>
+              <li>Aula avulsa ou pacote mensal</li>
+            </ul>
+            <div class="cartao-base">
+              <p class="servico-preco"><span>a partir de</span> <strong><span class="ph">R$ [00]</span></strong> <span class="preco-unidade">por aula</span></p>
+            </div>
+            <a href="#contato" class="cartao-acao" data-wa="experimental" data-wa-servico="aula particular">
+              <span>Agendar aula experimental</span>
+              <span class="botao-redondo" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+            </a>
+          </article>
+
+          <!-- Serviço: Coreografias para eventos (detalhes na página casamentos.html) -->
+          <article class="servico cartao">
+            <span class="selo">Casamentos e debutantes</span>
+            <h3>Coreografias para eventos</h3>
+            <p class="cartao-texto">Dança dos noivos, valsa de debutante ou homenagem em festa, no samba, no forró ou na música que vocês escolherem, do jeito de vocês.</p>
+            <ul class="servico-lista">
+              <li>Casamentos, debutantes e bodas</li>
+              <li>Coreografia com família e padrinhos</li>
+              <li>Ensaio final no local do evento</li>
+            </ul>
+            <div class="cartao-base">
+              <!-- Se preferir mostrar valor, use o mesmo formato dos cards de aula: a partir de R$ 00 -->
+              <p class="servico-preco"><strong>Sob orçamento</strong> <span>conforme música, elenco e data</span></p>
+            </div>
+            <a href="#contato" class="cartao-acao" data-wa="orcamento" data-wa-servico="coreografia para evento">
+              <span>Pedir orçamento</span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </article>
+
+          <!-- Serviço: Workshops e apresentações -->
+          <article class="servico cartao">
+            <span class="selo">Escolas e empresas</span>
+            <h3>Workshops e apresentações</h3>
+            <p class="cartao-texto">Workshops de samba e forró para escolas, academias e empresas, e apresentações para festas, confraternizações e eventos.</p>
+            <ul class="servico-lista">
+              <li>Workshops de 1 a 3 horas</li>
+              <li>Apresentação solo ou com elenco</li>
+              <li>Orçamento sob medida</li>
+            </ul>
+            <div class="cartao-base">
+              <p class="servico-preco"><strong>Sob orçamento</strong> <span>conforme formato e duração</span></p>
+            </div>
+            <a href="#contato" class="cartao-acao" data-wa="orcamento" data-wa-servico="workshop ou apresentação">
+              <span>Pedir orçamento</span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: MODALIDADES === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: TURMAS E HORÁRIOS
+         Vitrine das turmas da semana (selo de nível, dia, horário e reserva) e
+         os locais de atendimento. Fica colada nas modalidades: preço, nível e
+         horário juntos fecham a decisão. Cada turma tem o próprio botão de
+         reserva, como nas grades da Ailey Extension e da Broadway Dance Center.
+         ===================================================================== -->
+    <section class="secao turmas-secao" id="turmas" aria-labelledby="turmas-titulo">
+      <div class="container">
+        <div class="cabeca-secao cabeca-linha" data-reveal>
+          <div>
+            <p class="sobretitulo">Turmas e horários</p>
+            <h2 class="titulo-secao" id="turmas-titulo">Turmas da <em>semana</em></h2>
+            <p class="nota-ph"><span class="ph">[PREENCHER]</span> Turmas de exemplo. Troque pela grade real.</p>
+          </div>
+          <div class="vitrine-controles" data-vitrine="vitrineTurmas">
+            <button type="button" class="botao-redondo botao-contorno" data-direcao="-1" aria-controls="vitrineTurmas" aria-label="Turma anterior"><svg aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <span class="vitrine-contador" aria-hidden="true"><b>01</b> / 03</span>
+            <button type="button" class="botao-redondo botao-contorno" data-direcao="1" aria-controls="vitrineTurmas" aria-label="Próxima turma"><svg aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Para adicionar uma turma, duplique um <li class="turma cartao">.
+           data-wa-servico é o texto que entra na mensagem do WhatsApp: nome, dia e hora.
+           Aqui ficam só as turmas em grupo; as aulas particulares estão em Modalidades.
+           Níveis (use sempre os mesmos nomes, eles também aparecem no FAQ):
+             <span class="selo selo-cheio">Do zero</span>    nunca dançou (selo cheio, chama mais atenção)
+             <span class="selo">Iniciante</span>             já fez algumas aulas
+             <span class="selo">Intermediário</span>         acompanha sequências sem travar
+             <span class="selo">Todos os níveis</span>       aberta, cada um no seu ritmo -->
+      <div class="vitrine vitrine-turmas" id="vitrineTurmas" tabindex="0" role="region" aria-label="Turmas da semana (role para o lado para ver todas)">
+        <ul class="vitrine-trilho turmas" data-reveal-group>
+          <li class="turma cartao">
+            <span class="selo selo-cheio">Do zero</span>
+            <h3>Samba no pé</h3>
+            <p class="cartao-texto">Estúdio</p>
+            <div class="cartao-base">
+              <p class="turma-quando"><span>Seg e qua</span> <span>19h às 20h</span></p>
+            </div>
+            <a href="#contato" class="cartao-acao" data-wa="turma" data-wa-servico="samba no pé do zero, segunda e quarta às 19h">
+              <span>Reservar vaga</span>
+              <span class="botao-redondo" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+            </a>
+          </li>
+          <li class="turma cartao">
+            <span class="selo">Iniciante</span>
+            <h3>Funk</h3>
+            <p class="cartao-texto">Estúdio</p>
+            <div class="cartao-base">
+              <p class="turma-quando"><span>Ter e qui</span> <span>20h às 21h</span></p>
+            </div>
+            <a href="#contato" class="cartao-acao" data-wa="turma" data-wa-servico="funk iniciante, terça e quinta às 20h">
+              <span>Reservar vaga</span>
+              <span class="botao-redondo" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+            </a>
+          </li>
+          <li class="turma cartao">
+            <span class="selo">Todos os níveis</span>
+            <h3>Forró</h3>
+            <p class="cartao-texto">Estúdio, não precisa vir com par</p>
+            <div class="cartao-base">
+              <p class="turma-quando"><span>Sábado</span> <span>10h às 11h30</span></p>
+            </div>
+            <a href="#contato" class="cartao-acao" data-wa="turma" data-wa-servico="forró, sábado às 10h">
+              <span>Reservar vaga</span>
+              <span class="botao-redondo" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="container">
+        <div class="agenda-locais" id="locais" data-reveal>
+          <h3 class="agenda-titulo">Onde eu atendo</h3>
+          <ul class="locais">
+            <li>
+              <svg class="ico" aria-hidden="true"><use href="#i-map-pin"/></svg>
+              <div>
+                <strong>Estúdio</strong>
+                <span><span class="ph">[PREENCHER: nome do estúdio, endereço e bairro]</span></span>
+                <!-- Troque [ENDEREÇO+DO+ESTÚDIO] pelo endereço com + no lugar dos espaços.
+                     Ex.: query=Rua+das+Flores+123+Centro+Recife -->
+                <a class="link-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=[ENDEREÇO+DO+ESTÚDIO]" target="_blank" rel="noopener noreferrer">
+                  <svg aria-hidden="true"><use href="#i-navigation"/></svg>
+                  Como chegar
+                </a>
+              </div>
+            </li>
+            <li>
+              <svg class="ico" aria-hidden="true"><use href="#i-house"/></svg>
+              <div>
+                <strong>A domicílio</strong>
+                <span><span class="ph">[PREENCHER: bairros ou cidades atendidas]</span></span>
+              </div>
+            </li>
+            <li>
+              <svg class="ico" aria-hidden="true"><use href="#i-monitor-play"/></svg>
+              <div>
+                <strong>Online</strong>
+                <span>Aulas ao vivo por chamada de vídeo, para qualquer cidade.</span>
+              </div>
+            </li>
+          </ul>
+          <!-- Mapa opcional: cole aqui o <iframe> do Google Maps (Compartilhar > Incorporar um mapa)
+               e adicione loading="lazy" nele. -->
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: TURMAS E HORÁRIOS === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: DEPOIMENTOS (AULAS NA PRÁTICA)
+         Celular inclinado com a prévia de uma aula (balões de comentários e
+         mini-card de agendamento) e os relatos. A nota do Google e os números
+         ficam na faixa de prova, logo abaixo do hero.
+         IMPORTANTE: os textos abaixo são exemplos. Publique só relatos reais,
+         com autorização (inclusive das fotos e do vídeo).
+         Para adicionar um relato, duplique um <figure class="relato">.
+         ===================================================================== -->
+    <section class="secao depoimentos" id="depoimentos" aria-labelledby="depoimentos-titulo">
+      <div class="container depoimentos-grade">
+        <!-- Celular com a prévia de uma aula. A capa é a foto do hero; para mostrar uma aula
+             de verdade, troque o <img> por um vídeo vertical curto (9:16, sem áudio):
+             <video autoplay muted loop playsinline preload="metadata" poster="img/professora-720.webp">
+               <source src="img/aula-vertical.mp4" type="video/mp4">
+             </video>
+             O botão de pausar aparece sozinho (js/script.js, bloco 9). -->
+        <div class="celular-coluna" data-reveal>
+          <div class="celular">
+            <div class="celular-tela" data-pausa>
+              <img class="celular-capa" src="img/professora-400.webp" srcset="img/professora-400.webp 400w, img/professora-720.webp 720w" sizes="300px" alt="" width="400" height="631" loading="lazy" decoding="async">
+              <span class="celular-selo"><span class="ponto-vivo" aria-hidden="true"></span>Aulas abertas</span>
+
+              <!-- Balões decorativos: trechos dos relatos da seção, como comentários ao vivo -->
+              <ul class="celular-baloes" aria-hidden="true">
+                <li><b><span class="ph">[Nome da aluna]</span></b> A turma de funk virou o melhor horário da minha semana.</li>
+                <li><b><span class="ph">[Nomes do casal]</span></b> Os convidados comentam até hoje.</li>
+                <li><b><span class="ph">[Nome da aluna]</span></b> Hoje é a hora da semana que eu mais espero.</li>
+              </ul>
+
+              <div class="celular-card">
+                <p><strong>Primeira aula <span class="ph">[gratuita ou R$ 00]</span></strong><span><span class="ph">[60]</span> minutos</span></p>
+                <a href="#contato" class="btn btn-primario btn-mini" data-wa="agendar">Aula experimental</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="depoimentos-conteudo">
+          <div class="cabeca-secao" data-reveal>
+            <p class="sobretitulo">Depoimentos</p>
+            <h2 class="titulo-secao" id="depoimentos-titulo">Quem já dançou <em>comigo</em></h2>
+            <p class="nota-ph"><span class="ph">[PREENCHER]</span> Depoimentos de exemplo. Troque por relatos reais, com autorização.</p>
+          </div>
+
+          <div class="relatos" data-reveal-group>
+            <figure class="relato">
+              <blockquote>
+                <p>Eu nunca tinha dançado e tinha vergonha até de me olhar no espelho. Em três meses de aula particular eu dancei na festa da empresa sem pensar em mais nada.</p>
+              </blockquote>
+              <figcaption>
+                <span class="avatar">
+                  <!-- <img src="img/depo-1.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"> -->
+                  <svg aria-hidden="true"><use href="#i-user-round"/></svg>
+                </span>
+                <span class="relato-autor">
+                  <strong><span class="ph">[Nome da aluna]</span></strong>
+                  <span>Aulas particulares</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <!-- Relato em destaque com vídeo: o trecho da dança no próprio evento -->
+            <figure class="relato relato-destaque">
+              <!-- Troque data-youtube="" pelo ID do vídeo da dança dos noivos (ou use um <video controls preload="none" poster="...">) -->
+              <button type="button" class="midia midia-16x9 yt relato-midia" data-youtube="" aria-label="Assistir à dança dos noivos">
+                <span class="vaga" aria-hidden="true">
+                  <svg class="ico-vaga" aria-hidden="true"><use href="#i-clapperboard"/></svg>
+                  <span>[VÍDEO DA DANÇA NO CASAMENTO]</span>
+                </span>
+                <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+              </button>
+              <blockquote>
+                <p>Ela criou uma coreografia com a nossa cara, num forró que a gente ama, e ensaiou com toda a paciência do mundo com dois noivos sem nenhum ritmo. Os convidados comentam até hoje.</p>
+              </blockquote>
+              <figcaption>
+                <span class="avatar">
+                  <!-- <img src="img/depo-2.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"> -->
+                  <svg aria-hidden="true"><use href="#i-user-round"/></svg>
+                </span>
+                <span class="relato-autor">
+                  <strong><span class="ph">[Nomes do casal]</span></strong>
+                  <span>Coreografia de casamento</span>
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure class="relato">
+              <blockquote>
+                <p>A turma de funk virou o melhor horário da minha semana. A aula puxa, mas o clima é leve e todo mundo evolui junto.</p>
+              </blockquote>
+              <figcaption>
+                <span class="avatar">
+                  <!-- <img src="img/depo-3.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"> -->
+                  <svg aria-hidden="true"><use href="#i-user-round"/></svg>
+                </span>
+                <span class="relato-autor">
+                  <strong><span class="ph">[Nome da aluna]</span></strong>
+                  <span>Turma de funk</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: DEPOIMENTOS === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: PORTFÓLIO (VÍDEOS E GALERIA)
+         Cada item é um <figure class="obra" data-categoria="...">.
+         Categorias aceitas pelo filtro: apresentacoes | aulas | bastidores
+         Para criar uma categoria nova: adicione um botão com data-filtro="nova"
+         e use data-categoria="nova" nos itens.
+
+         Tipos de item:
+         - YouTube: botão .yt com data-youtube="ID_DO_VIDEO". O vídeo só carrega
+           quando a pessoa clica (a página continua leve).
+         - Reels/TikTok: link para o vídeo com uma capa (foto) por cima.
+         - Foto: <img loading="lazy">.
+         Classe .obra-larga ocupa duas colunas (vídeos horizontais) e .obra-alta ocupa
+         duas linhas (Reels/TikTok verticais). Ao colocar a foto ou a capa antes da
+         vaga, a vaga some sozinha.
+         ===================================================================== -->
+    <section class="secao portfolio" id="portfolio" aria-labelledby="portfolio-titulo">
+      <div class="container">
+        <div class="cabeca-secao cabeca-linha" data-reveal>
+          <div>
+            <p class="sobretitulo">Portfólio</p>
+            <h2 class="titulo-secao" id="portfolio-titulo">Dança se entende <em>vendo</em></h2>
+            <p>Trechos de shows, aulas e do que acontece antes de entrar na roda.</p>
+          </div>
+          <div class="filtros" role="group" aria-label="Filtrar portfólio">
+            <button type="button" class="filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filtro" data-filtro="apresentacoes" aria-pressed="false">Apresentações</button>
+            <button type="button" class="filtro" data-filtro="aulas" aria-pressed="false">Aulas</button>
+            <button type="button" class="filtro" data-filtro="bastidores" aria-pressed="false">Bastidores</button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="galeriaStatus" role="status"></p>
+
+        <div class="galeria" id="galeria" data-reveal-group>
+
+          <!-- Vídeo YouTube (horizontal, largo) -->
+          <figure class="obra obra-larga" data-categoria="apresentacoes">
+            <!-- Troque data-youtube="" pelo ID do vídeo (o trecho depois de watch?v=) -->
+            <button type="button" class="midia midia-16x9 yt" data-youtube="" aria-label="Assistir: [NOME DO SHOW OU EVENTO]">
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-youtube"/></svg>
+                <span>[INSERIR VÍDEO DO YOUTUBE]</span>
+              </span>
+              <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+            <figcaption><strong><span class="ph">[Nome do show ou evento]</span></strong> Apresentação</figcaption>
+          </figure>
+
+          <!-- Reels / TikTok (vertical) -->
+          <figure class="obra obra-alta" data-categoria="aulas">
+            <a class="midia midia-9x16" href="https://www.instagram.com/reel/[ID]" target="_blank" rel="noopener noreferrer" aria-label="Ver Reels da turma de funk no Instagram">
+              <!-- Capa: <img src="img/reel-funk.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"> -->
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-instagram"/></svg>
+                <span>[LINK DO REELS + CAPA]</span>
+              </span>
+              <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </a>
+            <figcaption><strong>Turma de funk</strong> Aula</figcaption>
+          </figure>
+
+          <!-- Foto -->
+          <figure class="obra" data-categoria="apresentacoes">
+            <div class="midia midia-4x5">
+              <!-- <img src="img/palco-01.jpg" alt="[Descreva a cena: ex. show de samba no evento X]" width="960" height="1200" loading="lazy" decoding="async"> -->
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-image"/></svg>
+                <span>[INSERIR FOTO DE PALCO]</span>
+              </span>
+            </div>
+            <figcaption><strong>Show de samba</strong> Apresentação</figcaption>
+          </figure>
+
+          <!-- Foto -->
+          <figure class="obra" data-categoria="bastidores">
+            <div class="midia midia-4x5">
+              <!-- <img src="img/bastidores-01.jpg" alt="[Descreva a cena]" width="960" height="1200" loading="lazy" decoding="async"> -->
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-image"/></svg>
+                <span>[INSERIR FOTO DE BASTIDORES]</span>
+              </span>
+            </div>
+            <figcaption><strong>Camarim antes do show</strong> Bastidores</figcaption>
+          </figure>
+
+          <!-- Reels / TikTok (vertical) -->
+          <figure class="obra obra-alta" data-categoria="bastidores">
+            <a class="midia midia-9x16" href="https://www.tiktok.com/@[USUARIO]/video/[ID]" target="_blank" rel="noopener noreferrer" aria-label="Ver vídeo de aquecimento no TikTok">
+              <!-- Capa: <img src="img/reel-aquecimento.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"> -->
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-tiktok"/></svg>
+                <span>[LINK DO TIKTOK + CAPA]</span>
+              </span>
+              <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </a>
+            <figcaption><strong>Aquecimento antes de entrar</strong> Bastidores</figcaption>
+          </figure>
+
+          <!-- Vídeo YouTube (horizontal, largo) -->
+          <figure class="obra obra-larga" data-categoria="aulas">
+            <button type="button" class="midia midia-16x9 yt" data-youtube="" aria-label="Assistir: coreografia completa da turma">
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-youtube"/></svg>
+                <span>[INSERIR VÍDEO DO YOUTUBE]</span>
+              </span>
+              <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+            </button>
+            <figcaption><strong>Coreografia completa da turma de samba</strong> Aula</figcaption>
+          </figure>
+
+          <!-- Foto -->
+          <figure class="obra" data-categoria="aulas">
+            <div class="midia midia-4x5">
+              <!-- <img src="img/aula-01.jpg" alt="[Descreva a cena]" width="960" height="1200" loading="lazy" decoding="async"> -->
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-image"/></svg>
+                <span>[INSERIR FOTO DE AULA]</span>
+              </span>
+            </div>
+            <figcaption><strong>Aula particular no estúdio</strong> Aula</figcaption>
+          </figure>
+
+          <!-- Foto -->
+          <figure class="obra" data-categoria="apresentacoes">
+            <div class="midia midia-4x5">
+              <!-- <img src="img/evento-01.jpg" alt="[Descreva a cena]" width="960" height="1200" loading="lazy" decoding="async"> -->
+              <span class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-image"/></svg>
+                <span>[INSERIR FOTO DE EVENTO]</span>
+              </span>
+            </div>
+            <figcaption><strong>Dança dos noivos</strong> Evento</figcaption>
+          </figure>
+
+        </div>
+
+        <p class="portfolio-mais" data-reveal>
+          <a href="https://www.instagram.com/[USUARIO]" target="_blank" rel="noopener noreferrer" class="btn btn-secundario">
+            <svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg>
+            Ver mais no Instagram
+          </a>
+        </p>
+      </div>
+    </section>
+    <!-- === FIM: PORTFÓLIO === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: SOBRE MIM
+         Foto + bio no alto e, embaixo, um bento 2x2 com estilos e diferenciais
+         (cards alternando preto com borda luminosa e vinho). Fica depois da
+         prova e do portfólio: a biografia convence mais quem já se interessou.
+         ===================================================================== -->
+    <section class="secao sobre" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <div class="sobre-grade">
+          <div class="sobre-foto" data-reveal>
+            <div class="moldura">
+              <!-- [INSERIR FOTO SOBRE] (vertical, 900x1200). De preferência ela dançando, em ação:
+                   a página ainda não tem nenhuma foto de movimento.
+                   <img src="img/sobre.jpg" alt="[NOME] dançando [ESTILO] no estúdio" width="900" height="1200" loading="lazy" decoding="async"> -->
+              <div class="vaga" aria-hidden="true">
+                <svg class="ico-vaga" aria-hidden="true"><use href="#i-image"/></svg>
+                <span>[INSERIR FOTO SOBRE]</span>
+                <small>Vertical, 900x1200</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="sobre-texto" data-reveal>
+            <p class="sobretitulo">Sobre</p>
+            <h2 class="titulo-secao" id="sobre-titulo">Uma vida entre palco, sala de aula e <em>ensaio</em></h2>
+            <div class="prosa">
+              <p>
+                Comecei a dançar aos <span class="ph">[PREENCHER: idade]</span> anos e nunca mais parei.
+                Passei por <span class="ph">[PREENCHER: escolas de samba, companhias, bailes ou festivais]</span>
+                e foi dando aula que descobri o lugar onde mais gosto de estar.
+              </p>
+              <p>
+                Hoje ensino quem nunca dançou e quem quer ir além, crio coreografias para casamentos
+                e debutantes e sigo me apresentando em shows, festas e festivais. Em toda aula o objetivo
+                é o mesmo: que você saia mais à vontade no próprio corpo do que entrou.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2x2: estilos e diferenciais. A ordem dos fundos (vinho, preto, preto, vinho)
+             forma o xadrez; se adicionar um card, mantenha a alternância. -->
+        <ul class="bento" data-reveal-group>
+          <li class="bento-card bento-vinho">
+            <span class="bento-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            <div class="bento-base">
+              <h3 class="bento-titulo">Estilos que eu ensino</h3>
+              <!-- [ESTILOS: ajuste a lista. Para adicionar, duplique um <li>.] -->
+              <ul class="estilos">
+                <li>Samba no pé</li>
+                <li>Samba de gafieira</li>
+                <li>Forró</li>
+                <li>Funk</li>
+                <li>Axé</li>
+                <li>Zouk</li>
+              </ul>
+            </div>
+          </li>
+          <li class="bento-card bento-preto">
+            <span class="bento-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            <div class="bento-base">
+              <h3 class="bento-titulo">Aula montada para você</h3>
+              <p class="bento-sub">Cada plano parte do seu objetivo, do seu nível e do tempo que você tem.</p>
+            </div>
+          </li>
+          <li class="bento-card bento-preto">
+            <span class="bento-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            <div class="bento-base">
+              <h3 class="bento-titulo">Formação</h3>
+              <p class="bento-sub"><span class="ph">[PREENCHER: graduação, cursos, escolas e certificações]</span></p>
+            </div>
+          </li>
+          <li class="bento-card bento-vinho">
+            <span class="bento-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            <div class="bento-base">
+              <h3 class="bento-titulo">Experiência de palco</h3>
+              <p class="bento-sub"><span class="ph">[PREENCHER: escolas de samba, shows, festivais e companhias]</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- === FIM: SOBRE MIM === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: COMO FUNCIONA
+         Passos numerados (é uma sequência real), logo antes das dúvidas e do
+         contato: mostra o que acontece depois do clique.
+         ===================================================================== -->
+    <section class="secao como-funciona" id="como-funciona" aria-labelledby="como-funciona-titulo">
+      <div class="container">
+        <div class="cabeca-secao" data-reveal>
+          <p class="sobretitulo">Como funciona</p>
+          <h2 class="titulo-secao" id="como-funciona-titulo">Do primeiro contato à <em>primeira aula</em></h2>
+        </div>
+
+        <ol class="passos" data-reveal-group>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">1</span>
+            <h3>Escolha a modalidade</h3>
+            <p>Aula particular, turma, coreografia para evento ou workshop. Se estiver em dúvida, me conta o que você imagina.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">2</span>
+            <h3>Agende uma aula experimental ou uma conversa</h3>
+            <p>Pelo WhatsApp a gente acerta dia, horário e local. Para eventos, combinamos a música e a data.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">3</span>
+            <h3>Comece a dançar</h3>
+            <p>Desde a primeira aula você já sai com passos novos e um plano para as próximas semanas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- === FIM: COMO FUNCIONA === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: FAQ (PERGUNTAS FREQUENTES)
+         Acordeão acessível (js/script.js, bloco 7). Para adicionar uma pergunta,
+         duplique um .faq-item e troque os ids (faq-b-N e faq-p-N) por números novos.
+         ===================================================================== -->
+    <section class="secao faq" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="container faq-grade">
+        <div class="faq-cabeca" data-reveal>
+          <p class="sobretitulo">Dúvidas</p>
+          <h2 class="titulo-secao" id="duvidas-titulo">Dúvidas <em>frequentes</em></h2>
+          <p>Não achou sua pergunta? Manda no WhatsApp que eu respondo.</p>
+          <a href="#contato" class="btn btn-secundario" data-wa="duvida">
+            <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Perguntar no WhatsApp
+          </a>
+        </div>
+
+        <div class="faq-lista" data-reveal-group>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-1" aria-expanded="false" aria-controls="faq-p-1">
+                Preciso ter experiência para começar?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-1" role="region" aria-labelledby="faq-b-1">
+              <div><p>Não. A maioria das pessoas chega sem nunca ter feito aula. As turmas do zero e as aulas particulares começam do básico: pegar o ritmo, contar a música e os passos de base do samba e do forró. O nível sobe conforme você ganha confiança.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-7" aria-expanded="false" aria-controls="faq-p-7">
+                Qual turma é a minha?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-7" role="region" aria-labelledby="faq-b-7">
+              <div><p>Cada turma da agenda tem um nível marcado. Nunca fez aula: comece por uma turma <strong>Do zero</strong>. Já fez algumas aulas e acompanha a contagem: <strong>Iniciante</strong>. As turmas <strong>Todos os níveis</strong> recebem qualquer pessoa, porque o exercício é o mesmo e muda só a intensidade. Na dúvida, me conta no WhatsApp o que você já fez e eu indico.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-8" aria-expanded="false" aria-controls="faq-p-8">
+                Preciso levar par para a aula de forró?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-8" role="region" aria-labelledby="faq-b-8">
+              <div><p>Não. Na turma o par troca ao longo da aula, então dá para vir sozinho e dançar com todo mundo. Se quiser vir com alguém, melhor ainda. <span class="ph">[Confirme se é assim que funciona na sua turma]</span></p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-9" aria-expanded="false" aria-controls="faq-p-9">
+                Quanto custa?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-9" role="region" aria-labelledby="faq-b-9">
+              <div><p>As turmas começam em <span class="ph">R$ [00]</span> por mês e as aulas particulares em <span class="ph">R$ [00]</span> por aula. Coreografias para eventos, workshops e apresentações são sob orçamento, conforme o formato. Os detalhes de cada uma estão em Modalidades.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-10" aria-expanded="false" aria-controls="faq-p-10">
+                Quais as formas de pagamento?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-10" role="region" aria-labelledby="faq-b-10">
+              <div><p><span class="ph">[PREENCHER: Pix, cartão de crédito, dinheiro]</span>. Nas turmas o pagamento é mensal; nas aulas particulares, por aula ou em pacote mensal.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-2" aria-expanded="false" aria-controls="faq-p-2">
+                Como funcionam as aulas particulares?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-2" role="region" aria-labelledby="faq-b-2">
+              <div><p>Você me conta o objetivo (aprender um estilo, ganhar soltura, preparar uma apresentação) e eu monto a aula em cima disso. Cada encontro dura <span class="ph">[60]</span> minutos e pode ser avulso ou em pacote mensal.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-3" aria-expanded="false" aria-controls="faq-p-3">
+                Você atende a domicílio ou só no estúdio?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-3" role="region" aria-labelledby="faq-b-3">
+              <div><p>Os dois. As aulas acontecem no estúdio em <span class="ph">[BAIRRO]</span> e também a domicílio em <span class="ph">[REGIÕES ATENDIDAS]</span>. Para coreografias de evento, os ensaios podem ser na casa dos noivos ou no próprio local da festa.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-4" aria-expanded="false" aria-controls="faq-p-4">
+                Com quanto tempo de antecedência começo a coreografia do casamento ou da debutante?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-4" role="region" aria-labelledby="faq-b-4">
+              <div><p>O ideal é começar <span class="ph">[2 a 3 meses]</span> antes da data, com um ensaio por semana. Com menos tempo também dá, só que os ensaios ficam mais próximos uns dos outros.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-5" aria-expanded="false" aria-controls="faq-p-5">
+                Que roupa eu uso na primeira aula?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-5" role="region" aria-labelledby="faq-b-5">
+              <div><p>Uma roupa confortável, que deixe você se mexer à vontade, e uma garrafinha de água. No forró, prefira um sapato de sola lisa, que gira sem prender no chão. No samba e no funk, um tênis leve resolve.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-11" aria-expanded="false" aria-controls="faq-p-11">
+                Tem idade mínima?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-11" role="region" aria-labelledby="faq-b-11">
+              <div><p><span class="ph">[PREENCHER: idade mínima das turmas e se há aulas para crianças]</span></p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-12" aria-expanded="false" aria-controls="faq-p-12">
+                E se eu faltar uma aula?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-12" role="region" aria-labelledby="faq-b-12">
+              <div><p><span class="ph">[PREENCHER: se dá para repor em outra turma ou outro dia, e com quanto tempo de aviso]</span></p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-6" aria-expanded="false" aria-controls="faq-p-6">
+                Tem aula experimental?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-6" role="region" aria-labelledby="faq-b-6">
+              <div><p>Tem. A primeira aula serve para a gente se conhecer, entender o seu objetivo e indicar a turma ou o formato que mais combina com você. <span class="ph">[PREENCHER: gratuita ou valor]</span></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: FAQ === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: CHAMADA FINAL E CONTATO
+         Escolha rápida em vez de formulário: cada opção abre o WhatsApp com a
+         mensagem pronta (as mensagens ficam em CONFIG.mensagens, no js/script.js).
+         Para outro assunto, duplique um .escolha e troque data-wa/data-wa-servico.
+         ===================================================================== -->
+    <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="contato-luz" aria-hidden="true"></div>
+      <div class="container contato-coluna">
+        <div class="contato-texto" data-reveal>
+          <p class="sobretitulo sobretitulo-centro">Contato</p>
+          <h2 class="titulo-final" id="contato-titulo">Me conta o que você <em>quer dançar</em></h2>
+          <p>Respondo pessoalmente pelo WhatsApp, normalmente no mesmo dia. Escolha o assunto e a mensagem já chega pronta lá.</p>
+        </div>
+
+        <ul class="escolhas" data-reveal-group>
+          <li>
+            <a href="#contato" class="escolha" data-wa="agendar">
+              <span class="escolha-ico"><svg aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+              <span class="escolha-texto">
+                <strong>Quero fazer aula</strong>
+                <span>Aula experimental, turmas ou particular</span>
+              </span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="#contato" class="escolha" data-wa="orcamento" data-wa-servico="coreografia para evento">
+              <span class="escolha-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+              <span class="escolha-texto">
+                <strong>Quero coreografia para evento</strong>
+                <span>Casamento, debutante ou festa</span>
+              </span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="#contato" class="escolha" data-wa="duvida">
+              <span class="escolha-ico"><svg aria-hidden="true"><use href="#i-message-circle"/></svg></span>
+              <span class="escolha-texto">
+                <strong>Outro assunto</strong>
+                <span>Workshops, apresentações ou dúvidas</span>
+              </span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+        </ul>
+
+        <ul class="sociais" aria-label="Redes sociais" data-reveal>
+          <li><a href="https://www.instagram.com/[USUARIO]" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@[USUARIO]" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@[CANAL]" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+    <!-- === FIM: CONTATO === -->
+
+    <!-- Botão fixo de agendamento: no celular é uma barra na base da tela (como a de reserva
+         do 1MILLION), no computador é uma pílula no canto. Aparece quando os botões do hero
+         saem da tela e some no contato, no rodapé e com o menu aberto. Fica dentro do <main>
+         para pertencer a uma região da página (leitores de tela navegam por regiões). -->
+    <a href="#contato" class="wa-flutuante" data-wa="agendar">
+      <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      <span>Agendar aula experimental</span>
+    </a>
+
+  </main>
+
+
+  <!-- =====================================================================
+       SEÇÃO: FOOTER
+       ===================================================================== -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div class="rodape-marca">
+        <span class="marca-nome">[Nome Artístico]</span>
+        <p>Aulas de dança, coreografias para eventos e apresentações artísticas em <span class="ph">[CIDADE/REGIÃO]</span>.</p>
+      </div>
+
+      <nav class="rodape-links" aria-label="Links rápidos">
+        <h2 class="rodape-titulo">Navegue</h2>
+        <ul>
+          <li><a href="#modalidades">Modalidades</a></li>
+          <li><a href="#turmas">Turmas e horários</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="casamentos.html">Casamentos e debutantes</a></li>
+        </ul>
+      </nav>
+
+      <div class="rodape-contato">
+        <h2 class="rodape-titulo">Contato</h2>
+        <ul>
+          <li><a href="#contato" data-wa="padrao">WhatsApp <span class="ph">[(00) 00000-0000]</span></a></li>
+          <li><a href="https://www.instagram.com/[USUARIO]" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@[USUARIO]" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@[CANAL]" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container rodape-base">
+      <p>&copy; <span data-ano>2026</span> [Nome Artístico]. Todos os direitos reservados.</p>
+      <p>Atendimento em <span class="ph">[CIDADE/REGIÃO]</span></p>
+    </div>
+  </footer>
+  <!-- === FIM: FOOTER === -->
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+# Landing page: [NOME DA DANÇARINA]
+
+Landing page de divulgação de uma dançarina e professora de samba, forró, funk e outros
+ritmos brasileiros, com uma página extra para coreografias de casamentos e debutantes.
+HTML semântico, CSS com variáveis e JavaScript puro, sem nenhuma biblioteca. Não tem
+build nem dependência para instalar: é abrir e editar.
+
+## Estrutura de pastas
+
+```
+landing-danca/
+├── index.html              # página principal, seções delimitadas por comentários "SEÇÃO: ..."
+├── casamentos.html         # página para noivos e debutantes (use nos anúncios desse público)
+├── favicon.svg             # ícone provisório (arco + fita), troque pelo da marca
+├── _headers                # cache e segurança para Cloudflare Pages / Netlify
+├── css/
+│   └── style.css           # tokens no :root (cores, fontes, medidas) + uma parte por seção
+├── js/
+│   └── script.js           # CONFIG do WhatsApp no topo + blocos independentes
+└── img/
+    ├── professora.webp     # recorte da professora (fundo transparente), 1200 px de largura
+    ├── professora-720.webp # o mesmo recorte em 720 px (celular)
+    ├── professora-400.webp # o mesmo recorte em 400 px (tela do celular e card do menu)
+    ├── avatar.webp         # rosto recortado (160x160) para o perfil do menu lateral
+    └── og-image.jpg        # prévia do link no WhatsApp e nas redes (1200x630)
+```
+
+## Como rodar
+
+Qualquer servidor estático serve. Por exemplo:
+
+```bash
+cd landing-danca
+python3 -m http.server 8000
+# abra http://localhost:8000
+```
+
+Rodando em `localhost`, o console do navegador lista tudo que ainda está marcado
+como pendente (`.ph`), incluindo o número de WhatsApp de exemplo, e mostra cada clique
+de WhatsApp registrado (veja "Medição" abaixo).
+
+Para publicar: Cloudflare Pages, Netlify, Vercel ou GitHub Pages, apontando para esta pasta.
+
+## Ordem das seções (index.html)
+
+1. **Hero** em camadas, com "Aulas de samba, forró e funk em [CIDADE]" acima do título.
+2. **Faixa de prova**: nota do Google e números, logo abaixo do hero.
+3. **Nunca dançou?**: responde à objeção mais comum.
+4. **Modalidades**, com preço (turmas primeiro).
+5. **Turmas e horários** + onde atendo. Preço, nível e horário juntos fecham a decisão.
+6. **Depoimentos**: celular com prévia de aula e relatos.
+7. **Portfólio**.
+8. **Sobre**, com o bento de estilos e diferenciais. A biografia convence mais quem já se
+   interessou, por isso vem depois da prova.
+9. **Como funciona**: os 3 passos, logo antes do contato.
+10. **Dúvidas** (12 perguntas).
+11. **Contato** com escolha rápida.
+
+A **casamentos.html** segue a lógica do público de eventos: hero com orçamento,
+depoimento do casal, como funciona (da música ao ensaio final no local), dúvidas e
+escolha rápida (casamento, debutante ou outro evento).
+
+## Direção visual
+
+- **Cores (Paleta 01, regra 60-30-10)**: preto profundo `#0F0F10` como base, vinho
+  `#560F1A` como luz de palco e nos blocos de destaque, azul gelo `#B5CFE0` como acento
+  (botões, palavras em itálico, selos, ícones e hovers). Títulos em `#F5F7FA` e descrições
+  em azul gelo com 75% de opacidade. Tudo em `css/style.css`, parte 02.
+- **Tipografia**: Plus Jakarta Sans (títulos e interface) e Instrument Serif itálica para
+  as palavras de destaque. Para destacar uma palavra num título, envolva em `<em>`:
+  `Quem já dançou <em>comigo</em>`. Use uma ou duas palavras por título, no máximo.
+- **Overline**: o rótulo em caixa alta com um fio antes do título é um
+  `<p class="sobretitulo">` logo acima do `<h2>`.
+- **Menu lateral de vidro**: abre pelo botão de menu da pílula, em qualquer tamanho de
+  tela, e desce logo abaixo dele, no canto direito, alinhado à borda da pílula. É um
+  painel de vidro fosco transparente (o conteúdo aparece desfocado por trás), com 280 px
+  de largura, cantos arredondados e a altura do próprio conteúdo. Tem perfil com foto,
+  menu com ícones, subitens (turmas, locais e filtros do portfólio), um card de destaque
+  para a aula experimental e atalhos de Instagram e WhatsApp lado a lado. O botão do topo
+  do painel alterna entre **aberto** (com textos, página travada) e **recolhido** (trilho
+  de 60 px só com ícones, a página continua livre). Fecha com o X, com o próprio botão de
+  menu, com Esc ou clicando fora. Movimento: o painel cresce a partir do botão, os itens
+  entram em cascata, duas manchas de luz (vinho e gelo) derivam devagar no vidro e um
+  destaque desliza até o link sob o mouse, voltando para a seção atual.
+- **Tela de carregamento**: só na primeira página vista na sessão. Fundo preto com a luz
+  vinho, o nome em itálico e uma linha azul gelo que se enche; sai como uma cortina
+  quando a página carrega (mínimo 0,5 s, máximo 2 s). Para tirar, apague o bloco
+  `TELA DE CARREGAMENTO` do HTML.
+- **Movimento ao rolar**: os cabeçalhos de seção entram em sequência (o fio da overline
+  se desenha, o título surge palavra por palavra saindo de um leve desfoque e o texto de
+  apoio vem depois); cards, relatos, perguntas do FAQ e itens do portfólio entram um de
+  cada vez; os números da faixa de prova contam do zero até o valor. Ligados à própria
+  rolagem: a palavra gigante "primeira aula" desliza devagar, o celular dos depoimentos
+  flutua no sentido contrário e fotos reais dentro das molduras ganham profundidade. O
+  hero tem profundidade própria (palavra, foto e luz em velocidades diferentes) e os
+  cards sobem no hover. Tudo desliga com o "reduzir movimento" do sistema.
+
+## O que preencher
+
+Tudo que falta está entre colchetes. No navegador, os trechos pendentes aparecem com
+contorno tracejado azul gelo (`<span class="ph">`). Ao preencher, apague o `span` e deixe
+só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `casamentos.html`.
+
+1. **WhatsApp**: `js/script.js`, objeto `CONFIG.whatsapp` (DDI + DDD + número, só
+   dígitos). As mensagens prontas ficam em `CONFIG.mensagens`. Todo link com `data-wa`
+   usa esse número. `data-wa="experimental"`, `"orcamento"` e `"turma"` montam a mensagem
+   com o texto de `data-wa-servico`.
+2. **Nome, cidade e domínio**: `<title>`, metas de SEO e Open Graph, JSON-LD, pílula do
+   header, menu lateral (perfil), tela de carregamento, linha acima do título do
+   hero, assinatura do hero e rodapé, nas duas páginas. Enquanto o domínio estiver
+   `[SEU-DOMINIO.com.br]`, o Lighthouse marca o `canonical` como inválido (é o único ponto
+   que tira a nota de SEO de 100).
+3. **Palavra gigante do hero**: "dança" na principal e "festa" na de casamentos
+   (`.hero-marca`). Pode virar o nome artístico, se for curto (até 6 ou 7 letras).
+4. **Oferta da primeira aula**: garantias do hero (`.hero-garantias`), mini-card da tela
+   do celular, item "Aula experimental" do card de turmas e as respostas "Tem aula
+   experimental?" e "Quanto custa?" do FAQ. Todos precisam dizer a mesma coisa.
+5. **Preços**: linha `.servico-preco` de cada card de modalidade e a resposta "Quanto
+   custa?" do FAQ. Se ela preferir não mostrar valor em algum serviço, use o formato dos
+   cards de evento ("Sob orçamento" + do que depende).
+6. **Fotos e vídeo** (pasta `img/`):
+   - Hero: já usa o recorte `professora.webp`. Para trocar, exporte outro recorte com
+     fundo transparente em 1200, 720 e 400 px de largura, com a base esfumada, e gere de
+     novo o `avatar.webp` (rosto, 160x160).
+   - Tela do celular (Depoimentos): hoje mostra o recorte como capa. O ideal é um vídeo
+     vertical curto de aula (9:16, sem áudio); o comentário no HTML tem a tag `<video>`
+     pronta, e o botão de pausar aparece sozinho.
+   - `sobre.jpg` vertical 900x1200, de preferência ela dançando: a página ainda não tem
+     nenhuma foto de movimento.
+   - `palco-01.jpg`, `bastidores-01.jpg`, `aula-01.jpg`, `evento-01.jpg` 960x1200
+   - `reel-*.jpg` capas verticais 720x1280 para os links de Reels/TikTok
+   - `depo-1.jpg`, `depo-2.jpg`, `depo-3.jpg` e `depo-iniciante.jpg`: fotos quadradas
+     96x96 de quem deu o depoimento. Sem foto, o círculo fica com o ícone.
+   - `og-image.jpg` (1200x630): já pronta, com a composição do hero. Para a página de
+     casamentos, vale gerar uma própria se houver foto de casal dançando.
+   - `apple-touch-icon.png` 180x180
+   Ao colocar uma foto ou capa antes da vaga (como nos comentários do HTML), a vaga some
+   sozinha.
+7. **Vídeos do YouTube**: preencha `data-youtube="ID"` nos botões `.yt` (dois no portfólio
+   e o da dança no casamento, nas duas páginas). A capa aparece sozinha e o player só
+   carrega no clique.
+8. **Reels e TikTok**: troque o `href` do link e coloque uma capa.
+9. **Redes sociais**: Instagram, TikTok e YouTube (contato, rodapé, menu lateral e JSON-LD).
+10. **Nota no Google e números** (faixa de prova): link do perfil, nota, número de
+    avaliações, anos de dança, alunos e coreografias. Só dados reais: número pequeno ou
+    incerto atrapalha mais do que ajuda, então apague o bloco dele.
+11. **Turmas da semana**: cada turma é um card com selo de nível, dia, horário e
+    "Reservar vaga". O `data-wa-servico` entra na mensagem ("quero reservar uma vaga na
+    turma de samba no pé do zero, segunda e quarta às 19h"). Use só os quatro níveis do
+    comentário no HTML; eles também aparecem em "Qual turma é a minha?" no FAQ.
+12. **Como chegar**: no link do card "Estúdio", troque `[ENDEREÇO+DO+ESTÚDIO]` pelo
+    endereço com `+` no lugar dos espaços.
+13. **FAQ**: além das respostas antigas, preencha formas de pagamento, idade mínima e o
+    que acontece quando a pessoa falta.
+14. **Textos**: bio, formação e experiência de palco (no bento do Sobre), estilos e locais.
+15. **Depoimentos**: todos são exemplos. Publique só relatos reais, com autorização. Os
+    balões da tela do celular repetem trechos dos relatos: ao trocar um relato, troque o balão.
+
+## Medição
+
+Cada clique num link de WhatsApp dispara o evento `clique_whatsapp` com:
+`secao` (de onde veio: `inicio`, `modalidades`, `turmas`, `contato`, `menu-lateral`,
+`botao-fixo`...), `tipo` (a chave da mensagem) e `servico`. O evento vai para o Google
+Analytics 4 / Tag Manager (`dataLayer` ou `gtag`) e para o Pixel da Meta (`fbq`), se
+estiverem instalados; o `<head>` da index.html tem o código do GA4 comentado, pronto para
+colar o ID. Sem eles, nada é enviado a lugar nenhum. Com os dados, dá para ver qual parte
+da página gera mais conversas.
+
+## Como estender
+
+- **Nova seção**: copie o bloco de uma seção parecida no HTML (entre `SEÇÃO` e `FIM`),
+  troque o `id`, comece com o overline e o `<h2 class="titulo-secao">`, e inclua o link
+  na pílula (`.menu-lista`) e no menu lateral (`.lateral-lista`).
+- **Animação de entrada**: `data-reveal` num bloco faz ele aparecer ao rolar; se o bloco
+  tiver overline ou título de seção, o conteúdo entra em cascata sozinho.
+  `data-reveal-group` numa lista faz os filhos entrarem um de cada vez. Não precisa de
+  nenhuma outra classe.
+- **Novo serviço ou nova turma**: duplique um card da vitrine. O carrossel, o contador e as
+  setas se ajustam sozinhos. A ação do card fica em `<a class="cartao-acao">`.
+- **Nova opção na escolha rápida**: duplique um `<a class="escolha">` e troque `data-wa`,
+  `data-wa-servico` e os textos.
+- **Ícones**: estão no sprite SVG no topo do `<body>` (Lucide, licença ISC, e os de marca).
+  Use `<svg class="ico"><use href="#i-nome"/></svg>`. Para um ícone novo, copie o SVG de
+  https://lucide.dev, coloque o conteúdo num `<symbol id="i-nome" viewBox="0 0 24 24">` com
+  o mesmo `<g fill="none" stroke="currentColor" ...>` dos outros. Se usar o ícone nas duas
+  páginas, inclua o símbolo nas duas.
+- **Card no bento**: xadrez de 4 cards (vinho, preto, preto, vinho). Para mais cards,
+  mantenha a alternância.
+- **Novo item no portfólio**: duplique um `<figure class="obra">`. Categorias:
+  `apresentacoes`, `aulas`, `bastidores`. `.obra-larga` ocupa 2 colunas e `.obra-alta`
+  ocupa 2 linhas. Os subitens do menu lateral com `data-filtro-link` abrem o portfólio
+  já filtrado.
+- **Nova pergunta no FAQ**: duplique um `.faq-item` e troque os ids `faq-b-N` e `faq-p-N`.
+- **Trocar as cores**: mude `--preto`, `--vinho`, `--gelo` e `--branco` na parte 02 do CSS.
+  Confira o contraste do texto preto sobre o botão `--gelo` (hoje 11,6:1) e das descrições
+  (`--texto-2`) sobre o vinho (hoje 5,4:1); o mínimo para texto é 4,5:1.
+- **Formulário**: a página usa escolha rápida em vez de formulário (menos passos até o
+  WhatsApp). Se um dia ela quiser guardar os contatos numa planilha ou sistema, um
+  formulário com backend volta a fazer sentido.
+
+## Notas técnicas
+
+- Sem JavaScript, o conteúdo continua acessível: o header entra no fluxo da página com os
+  links visíveis, as respostas do FAQ ficam abertas, as vitrines rolam com o dedo e os
+  botões de WhatsApp levam para a seção de contato. O menu lateral só existe com JS.
+- Menu lateral: a posição vem de `--lateral-direita`, que o JS (bloco 3) mede na borda
+  direita da pílula sempre que a tela muda de tamanho. O destaque deslizante
+  (`.lateral-marcador`) é criado pelo JS e acompanha mouse, foco e a seção atual. Aberto,
+  o painel trava o resto da página (`inert`), menos o botão de menu, que fica nítido acima
+  do fundo escurecido e serve para fechar; o foco volta ao botão quando fecha. Recolhido,
+  os textos ficam escondidos só visualmente, então leitores de tela continuam lendo. Em
+  tela baixa o miolo do painel rola por dentro. Com "reduzir movimento" ligado, o painel
+  abre sem cascata e as manchas ficam paradas.
+- O hero em camadas recebe a rolagem e a posição do mouse pelo JS (bloco 10) como
+  variáveis CSS (`--sy`, `--px`, `--py`). Só roda com o hero na tela, e fica parado com
+  "reduzir movimento".
+- Animações de rolagem (JS, bloco 1): o título da cascata é dividido em palavras e recebe
+  `aria-label` com o texto inteiro, para leitores de tela não lerem palavra por palavra.
+  A contagem dos números só roda quando o `<dd>` tem um número real (ex.: `15`, `+1.200`);
+  com o marcador `[00]` nada acontece. Os efeitos ligados à rolagem usam
+  `animation-timeline: view()` (Chrome, Edge e Safari recentes); nos outros navegadores
+  esses elementos ficam parados, sem quebrar nada.
+- Vídeos que tocam sozinhos dentro de um elemento com `data-pausa` ganham botão de pausa
+  automático e nem começam a tocar para quem ativou "reduzir movimento".
+- O botão fixo vira uma barra na base da tela no celular e uma pílula no canto no
+  computador. Aparece quando os botões do hero saem da tela e some no contato, no rodapé
+  e com o menu aberto.
+- As fontes reserva (Arial e Times) foram calibradas com os arquivos do Google Fonts, então
+  o texto não pula quando a fonte carrega. As fontes do Google carregam sem bloquear a
+  primeira pintura.
+- Não há biblioteca de ícones: o sprite com 25 ícones tem cerca de 7 KB. O JavaScript
+  baixado pela página caiu de 136 KB para 23 KB quando o Lucide saiu.
+- A foto do hero é pré-carregada no `<head>`. O recorte em WebP tem 160 KB (1200 px),
+  77 KB (720 px) e 32 KB (400 px).
+- CSS e JS estão sem minificar para facilitar a edição. Cloudflare Pages e Netlify fazem a
+  compressão sozinhos.

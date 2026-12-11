@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Página de coreografias para casamentos e debutantes (para anúncios desse público).
+       Usa o mesmo css/style.css e js/script.js da página principal.
+       O script abaixo é o mesmo da index.html: tela de carregamento só na primeira página da sessão. -->
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      if ('IntersectionObserver' in window) raiz.classList.add('fx');
+      var jaViu = false;
+      try {
+        jaViu = sessionStorage.getItem('tela-vista') === '1';
+        sessionStorage.setItem('tela-vista', '1');
+      } catch (erro) {}
+      if (jaViu) {
+        raiz.classList.add('pronto', 'sem-carregador');
+        return;
+      }
+      raiz.classList.add('carregando');
+      var inicio = Date.now();
+      var liberada = false;
+      function liberar() {
+        if (liberada) return;
+        liberada = true;
+        setTimeout(function () {
+          raiz.classList.remove('carregando');
+          raiz.classList.add('pronto');
+        }, Math.max(0, 500 - (Date.now() - inicio)));
+      }
+      setTimeout(liberar, 2000);
+      window.addEventListener('load', liberar);
+    })();
+  </script>
+
+  <!-- SEO: troque tudo que estiver entre [ ] antes de publicar -->
+  <title>Coreografia para casamento e debutante em [CIDADE]</title>
+  <meta name="description" content="Coreografia para dança dos noivos, valsa de debutante e homenagens em [CIDADE/REGIÃO], no samba, no forró ou na música que vocês escolherem. Peça um orçamento." />
+  <meta name="theme-color" content="#0F0F10" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://[SEU-DOMINIO.com.br]/casamentos.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Prévia de link. Se tiver uma foto de casal dançando, vale gerar uma og-image própria para esta página. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="[NOME DA DANÇARINA]" />
+  <meta property="og:title" content="Coreografia para casamento e debutante | [NOME DA DANÇARINA]" />
+  <meta property="og:description" content="Dança dos noivos, valsa de debutante ou homenagem em festa, do jeito de vocês. Peça um orçamento pelo WhatsApp." />
+  <meta property="og:url" content="https://[SEU-DOMINIO.com.br]/casamentos.html" />
+  <meta property="og:image" content="https://[SEU-DOMINIO.com.br]/img/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fontes (mesmas da página principal, sem bloquear a página) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" /></noscript>
+
+  <link rel="preload" as="image" href="img/professora.webp" imagesrcset="img/professora-720.webp 720w, img/professora.webp 1200w" imagesizes="(min-width: 900px) 40vw, 62vw" fetchpriority="high" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <div class="carregador" aria-hidden="true">
+    <p class="carregador-nome">[Nome Artístico]</p>
+    <span class="carregador-linha"><span></span></span>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.88 11.88 0 0 0 5.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.88-9.91 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.4 6.3V8.6a8.1 8.1 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5z"/>
+    </symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></g></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></g></symbol>
+    <symbol id="i-clapperboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956" /> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" /> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /> <path d="m6.18 5.276 3.1 3.899" /></g></symbol>
+    <symbol id="i-user-round" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" /> <path d="M20 21a8 8 0 0 0-16 0" /></g></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></g></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></g></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="M12 5v14" /></g></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></g></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></g></symbol>
+    <symbol id="i-monitor-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /> <path d="M12 17v4" /> <path d="M8 21h8" /> <rect x="2" y="3" width="20" height="14" rx="2" /></g></symbol>
+    <symbol id="i-panel-right-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M15 3v18" /> <path d="m8 9 3 3-3 3" /></g></symbol>
+    <symbol id="i-panel-right-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M15 3v18" /> <path d="m10 15-3-3 3-3" /></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></g></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></g></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></g></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></g></symbol>
+    <symbol id="i-circle-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /></g></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /> <path d="m21.854 2.147-10.94 10.939" /></g></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></g></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></g></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></g></symbol>
+    <symbol id="i-navigation" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11" /></g></symbol>
+  </svg>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- =====================================================================
+       SEÇÃO: HEADER / NAVEGAÇÃO
+       ===================================================================== -->
+  <header class="topo" id="topo">
+    <div class="topo-pilula">
+      <a href="index.html" class="marca">
+        <span class="marca-nome">[Nome Artístico]</span><span class="sr-only">, página principal</span>
+      </a>
+
+      <nav class="menu" id="menuPrincipal" aria-label="Seções desta página">
+        <ul class="menu-lista">
+          <li><a href="#depoimento">Depoimento</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="index.html">Aulas de dança</a></li>
+        </ul>
+      </nav>
+
+      <div class="topo-acoes">
+        <a href="#contato" class="btn btn-primario btn-compacto topo-cta" data-wa="orcamento" data-wa-servico="coreografia para casamento ou debutante">Pedir orçamento</a>
+        <button type="button" class="menu-botao" id="menuBotao" aria-expanded="false" aria-controls="menuLateral" aria-label="Abrir menu">
+          <span class="menu-botao-linhas" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- === FIM: HEADER === -->
+
+
+  <!-- =====================================================================
+       MENU LATERAL (vidro, à direita)
+       Mesmo painel da página principal (veja o comentário em index.html).
+       Aqui os links levam às seções da página principal.
+       ===================================================================== -->
+  <div class="lateral-fundo" id="lateralFundo" aria-hidden="true"></div>
+
+  <aside class="lateral" id="menuLateral" data-estado="fechada" aria-label="Menu">
+    <div class="lateral-miolo">
+      <div class="lateral-topo">
+        <span class="lateral-avatar">
+          <img src="img/avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async">
+          <span class="lateral-status" aria-hidden="true"></span>
+        </span>
+        <span class="lateral-rotulo lateral-perfil-texto">
+          <strong>[Nome Artístico]</strong>
+          <span>Professora em <span class="ph">[CIDADE/REGIÃO]</span></span>
+        </span>
+        <button type="button" class="lateral-botao" data-lateral="alternar" aria-label="Recolher menu">
+          <svg class="ico-recolher" aria-hidden="true"><use href="#i-panel-right-close"/></svg>
+          <svg class="ico-expandir" aria-hidden="true"><use href="#i-panel-right-open"/></svg>
+        </button>
+        <button type="button" class="lateral-botao lateral-fechar" data-lateral="fechar" aria-label="Fechar menu">
+          <svg aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <nav class="lateral-nav" aria-label="Seções no menu lateral">
+        <ul class="lateral-lista">
+          <li>
+            <a href="casamentos.html" class="lateral-link ativo" aria-current="page">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+              <span class="lateral-rotulo">Casamentos e debutantes</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#modalidades" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+              <span class="lateral-rotulo">Modalidades</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#turmas" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-calendar-days"/></svg></span>
+              <span class="lateral-rotulo">Turmas e horários</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#depoimentos" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-message-circle"/></svg></span>
+              <span class="lateral-rotulo">Depoimentos</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#portfolio" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-clapperboard"/></svg></span>
+              <span class="lateral-rotulo">Portfólio</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#sobre" class="lateral-link">
+              <span class="lateral-ico"><svg aria-hidden="true"><use href="#i-user-round"/></svg></span>
+              <span class="lateral-rotulo">Sobre</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <a href="#contato" class="lateral-card" data-wa="orcamento" data-wa-servico="coreografia para casamento ou debutante">
+        <span class="lateral-card-texto lateral-rotulo">
+          <span class="lateral-card-sobre">Seu evento</span>
+          <strong>Pedir orçamento</strong>
+          <span class="lateral-card-acao">No WhatsApp <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+        </span>
+        <img src="img/professora-400.webp" alt="" width="400" height="631" loading="lazy" decoding="async">
+      </a>
+
+      <ul class="lateral-rodape">
+        <li>
+          <a href="https://www.instagram.com/[USUARIO]" target="_blank" rel="noopener noreferrer" class="lateral-social">
+            <svg aria-hidden="true"><use href="#i-instagram"/></svg>
+            <span class="lateral-rotulo">Instagram</span>
+          </a>
+        </li>
+        <li>
+          <a href="#contato" class="lateral-social" data-wa="padrao">
+            <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            <span class="lateral-rotulo">WhatsApp</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </aside>
+  <!-- === FIM: MENU LATERAL === -->
+
+  <main id="conteudo">
+
+    <!-- =====================================================================
+         SEÇÃO: HERO (EVENTOS)
+         Mesma composição em camadas da página principal. A palavra do fundo é
+         "festa"; dá para trocar por outra curta (até 6 ou 7 letras).
+         ===================================================================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero-palco" aria-hidden="true"></div>
+      <p class="hero-marca" aria-hidden="true"><span>festa</span></p>
+
+      <div class="hero-foto">
+        <!-- Se tiver foto dela com um casal ou dançando em evento, ela funciona melhor aqui -->
+        <img src="img/professora.webp" srcset="img/professora-720.webp 720w, img/professora.webp 1200w" sizes="(min-width: 900px) 40vw, 62vw" width="1200" height="1894" alt="[NOME DA DANÇARINA], dançarina e coreógrafa de casamentos e debutantes" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="hero-base container">
+        <div class="hero-texto">
+          <p class="sobretitulo hero-sobre"><span>Coreografias para casamentos e debutantes em <span class="ph">[CIDADE/REGIÃO]</span></span></p>
+          <h1 class="hero-titulo" id="hero-titulo">
+            <span>A dança de vocês,</span>
+            <span>do jeito de <em>vocês.</em></span>
+          </h1>
+          <p class="hero-sub">
+            Dança dos noivos, valsa de debutante ou homenagem em festa, no samba, no forró
+            ou na música que vocês escolherem.
+          </p>
+          <div class="hero-acoes">
+            <a href="#contato" class="btn btn-primario" data-wa="orcamento" data-wa-servico="coreografia para casamento ou debutante">
+              <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Pedir orçamento
+            </a>
+            <a href="#como-funciona" class="btn btn-secundario">
+              Ver como funciona
+            </a>
+          </div>
+          <ul class="hero-garantias">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Não precisa saber dançar</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Coreografia com família e padrinhos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Ensaio final no local do evento</li>
+          </ul>
+        </div>
+
+        <div class="hero-assinatura">
+          <p class="hero-nome">[Nome Artístico]</p>
+          <p class="hero-local">Dançarina e professora em <span class="ph">[CIDADE/REGIÃO]</span></p>
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: HERO === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: DEPOIMENTO DO CASAL (logo depois do hero: é a prova que esse
+         público procura). Troque o exemplo por um relato real, com autorização.
+         ===================================================================== -->
+    <section class="secao depoimentos" id="depoimento" aria-labelledby="depoimento-titulo">
+      <div class="container evento-depoimento">
+        <div class="cabeca-secao" data-reveal>
+          <p class="sobretitulo">Depoimento</p>
+          <h2 class="titulo-secao" id="depoimento-titulo">Quem já dançou <em>comigo</em></h2>
+          <p class="nota-ph"><span class="ph">[PREENCHER]</span> Depoimento de exemplo. Troque por um relato real, com autorização.</p>
+        </div>
+
+        <figure class="relato relato-destaque" data-reveal>
+          <!-- Troque data-youtube="" pelo ID do vídeo da dança dos noivos -->
+          <button type="button" class="midia midia-16x9 yt relato-midia" data-youtube="" aria-label="Assistir à dança dos noivos">
+            <span class="vaga" aria-hidden="true">
+              <svg class="ico-vaga" aria-hidden="true"><use href="#i-clapperboard"/></svg>
+              <span>[VÍDEO DA DANÇA NO CASAMENTO]</span>
+            </span>
+            <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+          </button>
+          <blockquote>
+            <p>Ela criou uma coreografia com a nossa cara, num forró que a gente ama, e ensaiou com toda a paciência do mundo com dois noivos sem nenhum ritmo. Os convidados comentam até hoje.</p>
+          </blockquote>
+          <figcaption>
+            <span class="avatar">
+              <!-- <img src="img/depo-2.jpg" alt="" width="96" height="96" loading="lazy" decoding="async"> -->
+              <svg aria-hidden="true"><use href="#i-user-round"/></svg>
+            </span>
+            <span class="relato-autor">
+              <strong><span class="ph">[Nomes do casal]</span></strong>
+              <span>Coreografia de casamento</span>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <!-- === FIM: DEPOIMENTO === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: COMO FUNCIONA (EVENTOS)
+         ===================================================================== -->
+    <section class="secao como-funciona" id="como-funciona" aria-labelledby="como-funciona-titulo">
+      <div class="container">
+        <div class="cabeca-secao" data-reveal>
+          <p class="sobretitulo">Como funciona</p>
+          <h2 class="titulo-secao" id="como-funciona-titulo">Da escolha da música à <em>pista</em></h2>
+        </div>
+
+        <ol class="passos" data-reveal-group>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">1</span>
+            <h3>Conversa e escolha da música</h3>
+            <p>Pelo WhatsApp a gente combina a música, a data e quem vai dançar: só os noivos, a debutante ou também família e padrinhos.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">2</span>
+            <h3>Ensaios no ritmo de vocês</h3>
+            <p>O ideal é começar <span class="ph">[2 a 3 meses]</span> antes da data, com um ensaio por semana. Os ensaios podem ser na casa dos noivos ou no próprio local da festa.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">3</span>
+            <h3>Ensaio final no local</h3>
+            <p>Um último ensaio no próprio local do evento, para acertar o espaço, a entrada e a música.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!-- === FIM: COMO FUNCIONA === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: DÚVIDAS (EVENTOS)
+         ===================================================================== -->
+    <section class="secao faq" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="container faq-grade">
+        <div class="faq-cabeca" data-reveal>
+          <p class="sobretitulo">Dúvidas</p>
+          <h2 class="titulo-secao" id="duvidas-titulo">Dúvidas <em>frequentes</em></h2>
+          <p>Não achou sua pergunta? Manda no WhatsApp que eu respondo.</p>
+          <a href="#contato" class="btn btn-secundario" data-wa="duvida">
+            <svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Perguntar no WhatsApp
+          </a>
+        </div>
+
+        <div class="faq-lista" data-reveal-group>
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-1" aria-expanded="false" aria-controls="faq-p-1">
+                Com quanto tempo de antecedência começo a coreografia do casamento ou da debutante?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-1" role="region" aria-labelledby="faq-b-1">
+              <div><p>O ideal é começar <span class="ph">[2 a 3 meses]</span> antes da data, com um ensaio por semana. Com menos tempo também dá, só que os ensaios ficam mais próximos uns dos outros.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-2" aria-expanded="false" aria-controls="faq-p-2">
+                Onde são os ensaios?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-2" role="region" aria-labelledby="faq-b-2">
+              <div><p>Na casa dos noivos, no próprio local da festa ou no estúdio em <span class="ph">[BAIRRO]</span>.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-3" aria-expanded="false" aria-controls="faq-p-3">
+                A gente nunca dançou. Dá certo?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-3" role="region" aria-labelledby="faq-b-3">
+              <div><p>Dá. A coreografia é montada a partir do que vocês já conseguem fazer e cresce a cada ensaio. Não precisa saber dançar.</p></div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <h3>
+              <button type="button" class="faq-botao" id="faq-b-4" aria-expanded="false" aria-controls="faq-p-4">
+                Quanto custa?
+                <span class="faq-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+              </button>
+            </h3>
+            <div class="faq-painel" id="faq-p-4" role="region" aria-labelledby="faq-b-4">
+              <div><p>É sob orçamento, conforme música, elenco e data. Me conta a data e a música no WhatsApp que eu passo o valor.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- === FIM: DÚVIDAS === -->
+
+
+    <!-- =====================================================================
+         SEÇÃO: ORÇAMENTO (CHAMADA FINAL)
+         ===================================================================== -->
+    <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="contato-luz" aria-hidden="true"></div>
+      <div class="container contato-coluna">
+        <div class="contato-texto" data-reveal>
+          <p class="sobretitulo sobretitulo-centro">Orçamento</p>
+          <h2 class="titulo-final" id="contato-titulo">Me conta a data e a <em>música</em></h2>
+          <p>Sob orçamento, conforme música, elenco e data. Respondo pessoalmente pelo WhatsApp, normalmente no mesmo dia.</p>
+        </div>
+
+        <ul class="escolhas" data-reveal-group>
+          <li>
+            <a href="#contato" class="escolha" data-wa="orcamento" data-wa-servico="coreografia para casamento">
+              <span class="escolha-ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+              <span class="escolha-texto">
+                <strong>Coreografia para casamento</strong>
+                <span>Dança dos noivos, família e padrinhos</span>
+              </span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="#contato" class="escolha" data-wa="orcamento" data-wa-servico="coreografia para debutante">
+              <span class="escolha-ico"><svg aria-hidden="true"><use href="#i-sparkles"/></svg></span>
+              <span class="escolha-texto">
+                <strong>Coreografia para debutante</strong>
+                <span>Valsa e entrada da festa de 15 anos</span>
+              </span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+          <li>
+            <a href="#contato" class="escolha" data-wa="orcamento" data-wa-servico="homenagem ou apresentação em festa">
+              <span class="escolha-ico"><svg aria-hidden="true"><use href="#i-message-circle"/></svg></span>
+              <span class="escolha-texto">
+                <strong>Outro evento</strong>
+                <span>Bodas, homenagens e festas</span>
+              </span>
+              <span class="botao-redondo botao-seta" aria-hidden="true"><svg><use href="#i-arrow-up-right"/></svg></span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="voltar-aulas" data-reveal>
+          <a href="index.html" class="btn btn-secundario">Ver as aulas de dança</a>
+        </p>
+      </div>
+    </section>
+    <!-- === FIM: ORÇAMENTO === -->
+
+    <a href="#contato" class="wa-flutuante" data-wa="orcamento" data-wa-servico="coreografia para casamento ou debutante">
+      <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      <span>Pedir orçamento</span>
+    </a>
+
+  </main>
+
+
+  <!-- =====================================================================
+       SEÇÃO: FOOTER
+       ===================================================================== -->
+  <footer class="rodape">
+    <div class="container rodape-grade">
+      <div class="rodape-marca">
+        <span class="marca-nome">[Nome Artístico]</span>
+        <p>Aulas de dança, coreografias para eventos e apresentações artísticas em <span class="ph">[CIDADE/REGIÃO]</span>.</p>
+      </div>
+
+      <nav class="rodape-links" aria-label="Links rápidos">
+        <h2 class="rodape-titulo">Navegue</h2>
+        <ul>
+          <li><a href="index.html">Página principal</a></li>
+          <li><a href="index.html#modalidades">Modalidades</a></li>
+          <li><a href="index.html#turmas">Turmas e horários</a></li>
+          <li><a href="index.html#portfolio">Portfólio</a></li>
+          <li><a href="index.html#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+
+      <div class="rodape-contato">
+        <h2 class="rodape-titulo">Contato</h2>
+        <ul>
+          <li><a href="#contato" data-wa="padrao">WhatsApp <span class="ph">[(00) 00000-0000]</span></a></li>
+          <li><a href="https://www.instagram.com/[USUARIO]" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@[USUARIO]" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@[CANAL]" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container rodape-base">
+      <p>&copy; <span data-ano>2026</span> [Nome Artístico]. Todos os direitos reservados.</p>
+      <p>Atendimento em <span class="ph">[CIDADE/REGIÃO]</span></p>
+    </div>
+  </footer>
+
+</body>
+</html>
