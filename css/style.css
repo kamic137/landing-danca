@@ -1560,7 +1560,7 @@ body.menu-aberto .topo {
   color: var(--gelo);
 }
 
-/* "Aulas de samba, forró e funk em [CIDADE]": o quê e onde, em todos os tamanhos */
+/* "Aulas de forró, samba raiz e FitDance em [CIDADE]": o quê e onde, em todos os tamanhos */
 .hero-sobre {
   margin-bottom: 1.1rem;
   letter-spacing: 0.14em;
@@ -1669,8 +1669,7 @@ body.menu-aberto .topo {
 
 
 /* === 06a. SEÇÃO: FAIXA DE PROVA ==========================================
-   Vinho profundo com divisórias finas: nota do Google à esquerda e os
-   números à direita (no celular, a nota em cima e os números embaixo). */
+   Vinho profundo com divisórias finas e os números em linha. */
 .faixa-prova {
   border-block: 1px solid rgb(181 207 224 / 0.12);
   background: linear-gradient(90deg, var(--vinho-fundo), var(--vinho) 28%, var(--vinho) 72%, var(--vinho-fundo));
@@ -1684,23 +1683,8 @@ body.menu-aberto .topo {
 
 @media (min-width: 900px) {
   .faixa-prova-grade {
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 3rem;
     padding-block: 1.4rem;
   }
-}
-
-.faixa-prova .nota-google {
-  justify-self: start;
-  margin: 0;
-  border-color: rgb(245 247 250 / 0.28);
-  background: rgb(15 15 16 / 0.2);
-}
-
-.faixa-prova .nota-google:hover {
-  border-color: var(--gelo);
-  background: rgb(15 15 16 / 0.35);
 }
 
 /* === FIM: FAIXA DE PROVA === */
@@ -2557,31 +2541,6 @@ html:not(.js) .vitrine-controles {
   max-width: none;
 }
 
-.nota-google {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 48px;
-  margin-top: 1.5rem;
-  padding: 0.55rem 1.15rem;
-  border: 1px solid var(--linha-forte);
-  border-radius: var(--raio-pilula);
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
-}
-
-.nota-google:hover {
-  border-color: var(--gelo);
-  background: var(--gelo-suave);
-}
-
-.nota-estrelas {
-  flex: none;
-  color: var(--gelo);
-  letter-spacing: 0.1em;
-}
-
 .relatos {
   display: grid;
   gap: 1rem;
@@ -2685,7 +2644,7 @@ html:not(.js) .vitrine-controles {
   width: 22px;
   height: 22px;
 }
-/* Página de casamentos: o relato do casal sozinho, mais largo */
+/* Página de debutantes: o relato sozinho, mais largo */
 .evento-depoimento {
   display: grid;
   gap: 2.5rem;
