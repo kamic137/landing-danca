@@ -1,7 +1,7 @@
 # Landing page: [NOME DA DANÇARINA]
 
-Landing page de divulgação de uma dançarina e professora de samba, forró, funk e outros
-ritmos brasileiros, com uma página extra para coreografias de casamentos e debutantes.
+Landing page de divulgação de uma dançarina e professora de forró, samba raiz e FitDance
+(só o FitDance com certificado), com uma página extra para coreografias de debutantes.
 HTML semântico, CSS com variáveis e JavaScript puro, sem nenhuma biblioteca. Não tem
 build nem dependência para instalar: é abrir e editar.
 
@@ -10,7 +10,7 @@ build nem dependência para instalar: é abrir e editar.
 ```
 landing-danca/
 ├── index.html              # página principal, seções delimitadas por comentários "SEÇÃO: ..."
-├── casamentos.html         # página para noivos e debutantes (use nos anúncios desse público)
+├── debutantes.html         # página para debutantes (use nos anúncios desse público)
 ├── favicon.svg             # ícone provisório (arco + fita), troque pelo da marca
 ├── _headers                # cache e segurança para Cloudflare Pages / Netlify
 ├── css/
@@ -43,8 +43,8 @@ Para publicar: Cloudflare Pages, Netlify, Vercel ou GitHub Pages, apontando para
 
 ## Ordem das seções (index.html)
 
-1. **Hero** em camadas, com "Aulas de samba, forró e funk em [CIDADE]" acima do título.
-2. **Faixa de prova**: nota do Google e números, logo abaixo do hero.
+1. **Hero** em camadas, com "Aulas de forró, samba raiz e FitDance em [CIDADE]" acima do título.
+2. **Faixa de prova**: números, logo abaixo do hero.
 3. **Nunca dançou?**: responde à objeção mais comum.
 4. **Modalidades**, com preço (turmas primeiro).
 5. **Turmas e horários** + onde atendo. Preço, nível e horário juntos fecham a decisão.
@@ -56,9 +56,9 @@ Para publicar: Cloudflare Pages, Netlify, Vercel ou GitHub Pages, apontando para
 10. **Dúvidas** (12 perguntas).
 11. **Contato** com escolha rápida.
 
-A **casamentos.html** segue a lógica do público de eventos: hero com orçamento,
-depoimento do casal, como funciona (da música ao ensaio final no local), dúvidas e
-escolha rápida (casamento, debutante ou outro evento).
+A **debutantes.html** segue a lógica do público de eventos: hero com orçamento,
+depoimento da debutante, como funciona (da música ao ensaio final no local), dúvidas e
+escolha rápida (coreografia para debutante ou dúvida).
 
 ## Direção visual
 
@@ -99,7 +99,7 @@ escolha rápida (casamento, debutante ou outro evento).
 
 Tudo que falta está entre colchetes. No navegador, os trechos pendentes aparecem com
 contorno tracejado azul gelo (`<span class="ph">`). Ao preencher, apague o `span` e deixe
-só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `casamentos.html`.
+só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `debutantes.html`.
 
 1. **WhatsApp**: `js/script.js`, objeto `CONFIG.whatsapp` (DDI + DDD + número, só
    dígitos). As mensagens prontas ficam em `CONFIG.mensagens`. Todo link com `data-wa`
@@ -110,7 +110,7 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `ca
    hero, assinatura do hero e rodapé, nas duas páginas. Enquanto o domínio estiver
    `[SEU-DOMINIO.com.br]`, o Lighthouse marca o `canonical` como inválido (é o único ponto
    que tira a nota de SEO de 100).
-3. **Palavra gigante do hero**: "dança" na principal e "festa" na de casamentos
+3. **Palavra gigante do hero**: "dança" na principal e "festa" na de debutantes
    (`.hero-marca`). Pode virar o nome artístico, se for curto (até 6 ou 7 letras).
 4. **Oferta da primeira aula**: garantias do hero (`.hero-garantias`), mini-card da tela
    do celular, item "Aula experimental" do card de turmas e as respostas "Tem aula
@@ -132,21 +132,20 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `ca
    - `depo-1.jpg`, `depo-2.jpg`, `depo-3.jpg` e `depo-iniciante.jpg`: fotos quadradas
      96x96 de quem deu o depoimento. Sem foto, o círculo fica com o ícone.
    - `og-image.jpg` (1200x630): já pronta, com a composição do hero. Para a página de
-     casamentos, vale gerar uma própria se houver foto de casal dançando.
+     debutantes, vale gerar uma própria se houver foto de debutante dançando.
    - `apple-touch-icon.png` 180x180
    Ao colocar uma foto ou capa antes da vaga (como nos comentários do HTML), a vaga some
    sozinha.
 7. **Vídeos do YouTube**: preencha `data-youtube="ID"` nos botões `.yt` (dois no portfólio
-   e o da dança no casamento, nas duas páginas). A capa aparece sozinha e o player só
+   e o da coreografia de debutante, nas duas páginas). A capa aparece sozinha e o player só
    carrega no clique.
 8. **Reels e TikTok**: troque o `href` do link e coloque uma capa.
 9. **Redes sociais**: Instagram, TikTok e YouTube (contato, rodapé, menu lateral e JSON-LD).
-10. **Nota no Google e números** (faixa de prova): link do perfil, nota, número de
-    avaliações, anos de dança, alunos e coreografias. Só dados reais: número pequeno ou
+10. **Números** (faixa de prova): anos de dança, alunos e coreografias. Só dados reais: número pequeno ou
     incerto atrapalha mais do que ajuda, então apague o bloco dele.
 11. **Turmas da semana**: cada turma é um card com selo de nível, dia, horário e
     "Reservar vaga". O `data-wa-servico` entra na mensagem ("quero reservar uma vaga na
-    turma de samba no pé do zero, segunda e quarta às 19h"). Use só os quatro níveis do
+    turma de samba raiz do zero, segunda e quarta às 19h"). Use só os quatro níveis do
     comentário no HTML; eles também aparecem em "Qual turma é a minha?" no FAQ.
 12. **Como chegar**: no link do card "Estúdio", troque `[ENDEREÇO+DO+ESTÚDIO]` pelo
     endereço com `+` no lugar dos espaços.
