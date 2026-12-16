@@ -9,7 +9,7 @@
    palavra gigante ao fundo, foto recortada na frente, texto por cima.
 
    Índice
-   01. Fontes reserva calibradas
+   01. Fontes (próprias) e reserva calibradas
    02. Variáveis (cores, fontes, medidas)  <- troque a identidade aqui
    03. Base, tipografia editorial e utilitários
    03b. Tela de carregamento
@@ -29,16 +29,44 @@
    14. SEÇÃO: Contato (escolha rápida)
    15. SEÇÃO: Footer
    16. Botão fixo de agendamento (barra no celular)
+   16b. Página 404
    17. Animações (entrada, hero, balões, progresso de leitura)
    18. Movimento reduzido
    ========================================================================= */
 
 
-/* === 01. FONTES RESERVA CALIBRADAS ======================================
+/* === 01. FONTES ==========================================================
+   Arquivos em /fonts (subconjunto latino, licença OFL). A Jakarta é variável:
+   um arquivo só cobre do 200 ao 800. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../fonts/plus-jakarta-sans-latin-var.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/instrument-serif-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/instrument-serif-italic-latin.woff2') format('woff2');
+}
+
+/* Fontes reserva calibradas =================================================
    Enquanto Plus Jakarta Sans e Instrument Serif carregam, o navegador usa
    Arial/Times ajustadas para ocupar o mesmo espaço. Resultado: o texto não
    "pula" quando a fonte chega (mesma técnica dos modelos S.A.I.F.A.).
-   Valores medidos com fontTools nos arquivos do Google Fonts. Se trocar as
+   Valores medidos com fontTools nos arquivos das fontes. Se trocar as
    fontes, recalcule ou apague estes blocos. */
 @font-face {
   font-family: 'Jakarta Fallback';
@@ -3313,6 +3341,74 @@ body.menu-aberto .wa-flutuante {
   visibility: hidden;
 }
 /* === FIM: BOTÃO FIXO === */
+
+
+/* === 16b. PÁGINA 404 =====================================================
+   Página de erro (404.html): número gigante em itálico ao fundo, como a
+   palavra do hero, e a mesma luz vinho do contato. */
+.erro {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 4rem var(--margem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.erro-luz {
+  position: absolute;
+  z-index: -2;
+  inset: auto 0 0;
+  height: 80%;
+  background:
+    radial-gradient(50% 60% at 50% 100%, rgb(86 15 26 / 0.85), transparent 75%),
+    radial-gradient(16% 20% at 50% 80%, rgb(181 207 224 / 0.07), transparent 70%);
+  pointer-events: none;
+}
+
+.erro-numero {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  translate: -50% -58%;
+  font-family: var(--fonte-serifa);
+  font-style: italic;
+  font-size: min(58vw, 30rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: rgb(181 207 224 / 0.07);
+  pointer-events: none;
+  user-select: none;
+}
+
+.erro-conteudo {
+  max-width: 40rem;
+}
+
+.erro .marca {
+  display: inline-block;
+  margin-bottom: 3rem;
+}
+
+.erro-texto {
+  max-width: 32rem;
+  margin: 1.25rem auto 0;
+  color: var(--texto-2);
+}
+
+.erro-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+/* === FIM: PÁGINA 404 === */
 
 
 /* === 17. ANIMAÇÕES ======================================================= */

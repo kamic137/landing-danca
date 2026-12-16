@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# [PREENCHER] Com o domínio no ar, troque [SEU-DOMINIO.com.br] e tire o "#"
+# da linha abaixo (com o marcador, o endereço é inválido e o Lighthouse reclama).
+# Sitemap: https://[SEU-DOMINIO.com.br]/sitemap.xml

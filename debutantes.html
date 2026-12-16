@@ -43,6 +43,7 @@
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://[SEU-DOMINIO.com.br]/debutantes.html" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 
   <!-- Prévia de link. Se tiver uma foto de debutante dançando, vale gerar uma og-image própria para esta página. -->
   <meta property="og:type" content="website" />
@@ -56,11 +57,9 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Fontes (mesmas da página principal, sem bloquear a página) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" /></noscript>
+  <!-- Fontes do próprio site (veja o comentário em index.html) -->
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="preload" as="image" href="img/professora.webp" imagesrcset="img/professora-720.webp 720w, img/professora.webp 1200w" imagesizes="(min-width: 900px) 40vw, 62vw" fetchpriority="high" />
 
