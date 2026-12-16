@@ -8,3 +8,6 @@ Thumbs.db
 
 # Pacotes gerados para envio
 *.zip
+
+# Relatórios locais do Lighthouse CI
+.lighthouseci/
