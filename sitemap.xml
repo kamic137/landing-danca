@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- [PREENCHER] Troque [SEU-DOMINIO.com.br] pelo domínio real. Ao publicar uma
+     página nova, acrescente um <url>; ao mudar uma página, atualize o lastmod. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://[SEU-DOMINIO.com.br]/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://[SEU-DOMINIO.com.br]/casamentos.html</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+</urlset>

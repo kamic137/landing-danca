@@ -47,8 +47,8 @@
   <meta name="color-scheme" content="dark" />
   <link rel="canonical" href="https://[SEU-DOMINIO.com.br]/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <!-- [PREENCHER: gerar um apple-touch-icon.png 180x180 e descomentar]
-  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" /> -->
+  <!-- Ícone do atalho na tela inicial do iPhone (180x180, fundo sólido) -->
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
 
   <!-- ============================================================
        OPEN GRAPH / PRÉVIA DE LINK (WhatsApp, Instagram, Facebook)
@@ -105,18 +105,17 @@
        ============================================================ -->
 
   <!-- ============================================================
-       FONTES (Google Fonts)
-       Plus Jakarta Sans: títulos e interface (sans geométrica, pesos 400 a 800)
+       FONTES (hospedadas no próprio site, pasta /fonts)
+       Plus Jakarta Sans: títulos e interface (variável, pesos 200 a 800)
        Instrument Serif (itálico): palavras de destaque dentro dos títulos (<em>)
-       Para trocar: altere os dois links abaixo e as variáveis --fonte-* no css/style.css.
-       Dica de performance: dá para hospedar os .woff2 no próprio domínio,
-       como nos modelos S.A.I.F.A. (pasta /fonts + @font-face + preload).
+       Só o subconjunto latino, que cobre acentos e cedilha. Os @font-face ficam
+       no início do css/style.css e as licenças (OFL) na pasta fonts/.
+       As duas usadas na primeira tela começam a baixar aqui; enquanto isso as
+       fontes reserva calibradas seguram o layout.
+       Para trocar: substitua os .woff2, os @font-face e as variáveis --fonte-*.
        ============================================================ -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Carregada sem bloquear a página: as fontes reserva calibradas seguram o layout até ela chegar -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" /></noscript>
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Foto do hero: é a maior imagem da primeira tela, então o navegador já começa a baixar -->
   <link rel="preload" as="image" href="img/professora.webp" imagesrcset="img/professora-720.webp 720w, img/professora.webp 1200w" imagesizes="(min-width: 900px) 40vw, 62vw" fetchpriority="high" />
