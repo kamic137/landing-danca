@@ -11,8 +11,16 @@ build nem dependência para instalar: é abrir e editar.
 landing-danca/
 ├── index.html              # página principal, seções delimitadas por comentários "SEÇÃO: ..."
 ├── debutantes.html         # página para debutantes (use nos anúncios desse público)
+├── 404.html                # página de erro no mesmo visual (caminhos com "/" no início)
 ├── favicon.svg             # ícone provisório (arco + fita), troque pelo da marca
+├── robots.txt              # libera a indexação; linha do sitemap comentada até ter domínio
+├── sitemap.xml             # as duas páginas (troque o domínio ao publicar)
 ├── _headers                # cache e segurança para Cloudflare Pages / Netlify
+├── lighthouserc.json       # limites do Lighthouse usados na verificação automática
+├── .htmlvalidate.json      # regras do html-validate (local e na verificação automática)
+├── .github/workflows/
+│   └── verificacao.yml     # roda html-validate e Lighthouse em todo PR e push na main
+├── fonts/                  # Plus Jakarta Sans e Instrument Serif (woff2, licença OFL)
 ├── css/
 │   └── style.css           # tokens no :root (cores, fontes, medidas) + uma parte por seção
 ├── js/
@@ -22,6 +30,7 @@ landing-danca/
     ├── professora-720.webp # o mesmo recorte em 720 px (celular)
     ├── professora-400.webp # o mesmo recorte em 400 px (tela do celular e card do menu)
     ├── avatar.webp         # rosto recortado (160x160) para o perfil do menu lateral
+    ├── apple-touch-icon.png # ícone do atalho na tela inicial do iPhone (180x180)
     └── og-image.jpg        # prévia do link no WhatsApp e nas redes (1200x630)
 ```
 
@@ -40,6 +49,43 @@ como pendente (`.ph`), incluindo o número de WhatsApp de exemplo, e mostra cada
 de WhatsApp registrado (veja "Medição" abaixo).
 
 Para publicar: Cloudflare Pages, Netlify, Vercel ou GitHub Pages, apontando para esta pasta.
+
+## Publicação e fluxo de trabalho
+
+**Repositório privado.** Enquanto o site não for ao ar, deixe o repositório privado (no
+GitHub: Settings > General > Danger Zone > Change visibility). Tudo o que está nele vai
+para o ar junto com o site, inclusive este README, então não guarde aqui nada interno.
+
+**Cloudflare Pages** (grátis, lê o `_headers` e a `404.html` sem configuração):
+
+1. No painel da Cloudflare: Workers & Pages > Create application > aba Pages >
+   Import an existing Git repository.
+2. Escolha `landing-danca` e preencha: Production branch `main`, Build command `exit 0`,
+   Build output directory vazio (o site está na raiz do repositório).
+3. Save and Deploy. O site sai em `landing-danca.pages.dev`; o domínio próprio entra em
+   Custom domains.
+
+Cada push na `main` publica sozinho. Cada outra branch ganha um endereço de prévia, por
+exemplo `lancamento.landing-danca.pages.dev`, que aparece também no PR.
+
+**Uma branch por mudança.** Crie a branch, faça o ajuste, abra o PR e confira a prévia
+antes do merge. Assim a `main` é sempre o que está no ar, e voltar uma mudança é reverter
+um merge.
+
+**Verificação automática** (`.github/workflows/verificacao.yml`). Em todo PR e todo push
+na `main`:
+- `html-validate` nas três páginas, com as regras de `.htmlvalidate.json`;
+- Lighthouse no modo celular, 3 medições por página, reprovando se desempenho ficar abaixo
+  de 90, acessibilidade ou boas práticas abaixo de 95, ou SEO abaixo de 90
+  (`lighthouserc.json`). Os relatórios completos ficam em Actions > a execução >
+  Artifacts, por 14 dias.
+
+Para rodar o mesmo localmente:
+
+```bash
+npx html-validate index.html debutantes.html 404.html
+npx @lhci/cli@0.17.0 autorun
+```
 
 ## Ordem das seções (index.html)
 
@@ -109,7 +155,8 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    header, menu lateral (perfil), tela de carregamento, linha acima do título do
    hero, assinatura do hero e rodapé, nas duas páginas. Enquanto o domínio estiver
    `[SEU-DOMINIO.com.br]`, o Lighthouse marca o `canonical` como inválido (é o único ponto
-   que tira a nota de SEO de 100).
+   que tira a nota de SEO de 100). O domínio também vai no `sitemap.xml`, no `robots.txt`
+   (tire o `#` da linha do sitemap) e o nome no `<title>` da `404.html`.
 3. **Palavra gigante do hero**: "dança" na principal e "festa" na de debutantes
    (`.hero-marca`). Pode virar o nome artístico, se for curto (até 6 ou 7 letras).
 4. **Oferta da primeira aula**: garantias do hero (`.hero-garantias`), mini-card da tela
@@ -224,9 +271,11 @@ da página gera mais conversas.
 - O botão fixo vira uma barra na base da tela no celular e uma pílula no canto no
   computador. Aparece quando os botões do hero saem da tela e some no contato, no rodapé
   e com o menu aberto.
-- As fontes reserva (Arial e Times) foram calibradas com os arquivos do Google Fonts, então
-  o texto não pula quando a fonte carrega. As fontes do Google carregam sem bloquear a
-  primeira pintura.
+- As fontes ficam no próprio site (`fonts/`, só o subconjunto latino, cerca de 70 KB nas
+  três): nenhuma conexão com o Google e nenhum IP de visitante enviado para fora. A Jakarta
+  e a Instrument itálica, que aparecem na primeira tela, são pré-carregadas no `<head>`.
+  As fontes reserva (Arial e Times) foram calibradas com esses arquivos, então o texto não
+  pula quando a fonte chega. Licenças em `fonts/OFL-*.txt`.
 - Não há biblioteca de ícones: o sprite com 25 ícones tem cerca de 7 KB. O JavaScript
   baixado pela página caiu de 136 KB para 23 KB quando o Lucide saiu.
 - A foto do hero é pré-carregada no `<head>`. O recorte em WebP tem 160 KB (1200 px),

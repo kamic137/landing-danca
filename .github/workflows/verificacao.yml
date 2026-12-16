@@ -1,0 +1,45 @@
+# Roda em todo PR e em todo push na main:
+# 1. html-validate nas três páginas (regras em .htmlvalidate.json);
+# 2. Lighthouse no modo celular, 3 vezes por página (limites em lighthouserc.json).
+# Os relatórios do Lighthouse ficam nos "Artifacts" da execução, por 14 dias.
+name: Verificação
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificacao-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  html:
+    name: HTML válido
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npx --yes html-validate@11.28.0 index.html debutantes.html 404.html
+
+  lighthouse:
+    name: Lighthouse (celular)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npx --yes @lhci/cli@0.17.0 autorun
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: relatorios-lighthouse
+          path: .lighthouseci/relatorios
+          if-no-files-found: ignore
+          retention-days: 14
