@@ -64,7 +64,7 @@
   <meta property="og:image" content="https://[SEU-DOMINIO.com.br]/img/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="[NOME DA DANÇARINA] dançando no palco" />
+  <meta property="og:image:alt" content="[NOME DA DANÇARINA], professora de forró, samba raiz e FitDance" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="[NOME DA DANÇARINA] | Aulas de forró, samba raiz e FitDance em [CIDADE]" />
   <meta name="twitter:description" content="Aulas de forró, samba raiz e FitDance, particulares e em grupo, coreografias para debutantes e apresentações." />
@@ -118,7 +118,7 @@
   <link rel="preload" href="fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Foto do hero: é a maior imagem da primeira tela, então o navegador já começa a baixar -->
-  <link rel="preload" as="image" href="img/professora.webp" imagesrcset="img/professora-720.webp 720w, img/professora.webp 1200w" imagesizes="(min-width: 900px) 40vw, 62vw" fetchpriority="high" />
+  <link rel="preload" as="image" href="img/professora.webp" imagesrcset="img/professora-720.webp 720w, img/professora.webp 1170w" imagesizes="(min-width: 900px) 40vw, 62vw" fetchpriority="high" />
 
   <link rel="stylesheet" href="css/style.css" />
   <script src="js/script.js" defer></script>
@@ -321,7 +321,7 @@
           <strong>Aula experimental</strong>
           <span class="lateral-card-acao">Agendar <svg aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
         </span>
-        <img src="img/professora-400.webp" alt="" width="400" height="631" loading="lazy" decoding="async">
+        <img src="img/menu-card.webp" alt="" width="320" height="375" loading="lazy" decoding="async">
       </a>
 
       <ul class="lateral-rodape">
@@ -359,9 +359,9 @@
       <p class="hero-marca" aria-hidden="true"><span>dança</span></p>
 
       <!-- Foto recortada: WebP com fundo transparente. Para trocar, exporte o recorte
-           em 1200 e 720 px de largura, mantendo o fundo transparente e a base esfumada. -->
+           em 1170 e 720 px de largura, mantendo o fundo transparente e a base esfumada. -->
       <div class="hero-foto">
-        <img src="img/professora.webp" srcset="img/professora-720.webp 720w, img/professora.webp 1200w" sizes="(min-width: 900px) 40vw, 62vw" width="1200" height="1894" alt="[NOME DA DANÇARINA], dançarina e professora de dança" fetchpriority="high" decoding="async">
+        <img src="img/professora.webp" srcset="img/professora-720.webp 720w, img/professora.webp 1170w" sizes="(min-width: 900px) 40vw, 62vw" width="1170" height="1860" alt="[NOME DA DANÇARINA], dançarina e professora de dança" fetchpriority="high" decoding="async">
       </div>
 
       <div class="hero-base container">
@@ -705,16 +705,17 @@
          ===================================================================== -->
     <section class="secao depoimentos" id="depoimentos" aria-labelledby="depoimentos-titulo">
       <div class="container depoimentos-grade">
-        <!-- Celular com a prévia de uma aula. A capa é a foto do hero; para mostrar uma aula
-             de verdade, troque o <img> por um vídeo vertical curto (9:16, sem áudio):
-             <video autoplay muted loop playsinline preload="metadata" poster="img/professora-720.webp">
+        <!-- Celular com a prévia de uma aula. A capa é uma foto recortada (fundo transparente
+             sobre o vinho da tela); para mostrar uma aula de verdade, troque o <img> por um
+             vídeo vertical curto (9:16, sem áudio):
+             <video autoplay muted loop playsinline preload="metadata" poster="img/celular.webp">
                <source src="img/aula-vertical.mp4" type="video/mp4">
              </video>
              O botão de pausar aparece sozinho (js/script.js, bloco 9). -->
         <div class="celular-coluna" data-reveal>
           <div class="celular">
             <div class="celular-tela" data-pausa>
-              <img class="celular-capa" src="img/professora-400.webp" srcset="img/professora-400.webp 400w, img/professora-720.webp 720w" sizes="300px" alt="" width="400" height="631" loading="lazy" decoding="async">
+              <img class="celular-capa" src="img/celular.webp" alt="" width="607" height="911" loading="lazy" decoding="async">
               <span class="celular-selo"><span class="ponto-vivo" aria-hidden="true"></span>Aulas abertas</span>
 
               <!-- Balões decorativos: trechos dos relatos da seção, como comentários ao vivo -->
@@ -962,14 +963,9 @@
         <div class="sobre-grade">
           <div class="sobre-foto" data-reveal>
             <div class="moldura">
-              <!-- [INSERIR FOTO SOBRE] (vertical, 900x1200). De preferência ela dançando, em ação:
-                   a página ainda não tem nenhuma foto de movimento.
-                   <img src="img/sobre.jpg" alt="[NOME] dançando [ESTILO] no estúdio" width="900" height="1200" loading="lazy" decoding="async"> -->
-              <div class="vaga" aria-hidden="true">
-                <svg class="ico-vaga" aria-hidden="true"><use href="#i-image"/></svg>
-                <span>[INSERIR FOTO SOBRE]</span>
-                <small>Vertical, 900x1200</small>
-              </div>
+              <!-- Foto recortada (fundo transparente) sobre o vinho da moldura, em 4:5.
+                   Quando houver uma foto dela dançando, ela funciona ainda melhor aqui. -->
+              <img src="img/sobre.webp" alt="[NOME DA DANÇARINA] sorrindo, de cabelo cacheado vinho, no estúdio" width="607" height="759" loading="lazy" decoding="async">
             </div>
           </div>
 

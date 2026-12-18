@@ -26,12 +26,17 @@ landing-danca/
 ├── js/
 │   └── script.js           # CONFIG do WhatsApp no topo + blocos independentes
 └── img/
-    ├── professora.webp     # recorte da professora (fundo transparente), 1200 px de largura
+    ├── professora.webp     # hero da principal: recorte (fundo transparente), 1170 px
     ├── professora-720.webp # o mesmo recorte em 720 px (celular)
-    ├── professora-400.webp # o mesmo recorte em 400 px (tela do celular e card do menu)
+    ├── debutantes.webp     # hero da página de debutantes: recorte, 1261 px
+    ├── debutantes-720.webp # o mesmo recorte em 720 px (celular)
+    ├── sobre.webp          # foto do Sobre: recorte em 4:5 sobre o vinho da moldura
+    ├── celular.webp        # capa da tela do celular (Depoimentos)
+    ├── menu-card.webp      # foto do card de aula experimental no menu lateral
     ├── avatar.webp         # rosto recortado (160x160) para o perfil do menu lateral
     ├── apple-touch-icon.png # ícone do atalho na tela inicial do iPhone (180x180)
-    └── og-image.jpg        # prévia do link no WhatsApp e nas redes (1200x630)
+    ├── og-image.jpg        # prévia do link da principal no WhatsApp e nas redes (1200x630)
+    └── og-debutantes.jpg   # prévia do link da página de debutantes (1200x630)
 ```
 
 ## Como rodar
@@ -166,14 +171,17 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    custa?" do FAQ. Se ela preferir não mostrar valor em algum serviço, use o formato dos
    cards de evento ("Sob orçamento" + do que depende).
 6. **Fotos e vídeo** (pasta `img/`):
-   - Hero: já usa o recorte `professora.webp`. Para trocar, exporte outro recorte com
-     fundo transparente em 1200, 720 e 400 px de largura, com a base esfumada, e gere de
-     novo o `avatar.webp` (rosto, 160x160).
-   - Tela do celular (Depoimentos): hoje mostra o recorte como capa. O ideal é um vídeo
-     vertical curto de aula (9:16, sem áudio); o comentário no HTML tem a tag `<video>`
-     pronta, e o botão de pausar aparece sozinho.
-   - `sobre.jpg` vertical 900x1200, de preferência ela dançando: a página ainda não tem
-     nenhuma foto de movimento.
+   - Fotos do ensaio já aplicadas, todas recortadas (fundo lilás removido) para ficarem
+     sobre o preto e o vinho do site: hero da principal, hero de debutantes, Sobre, tela
+     do celular, card e avatar do menu. Para trocar uma delas, exporte um recorte com fundo
+     transparente no mesmo tamanho (no hero, com a base esfumada) e ajuste `width`,
+     `height` e o `srcset` no HTML.
+   - Tela do celular (Depoimentos): o ideal é um vídeo vertical curto de aula (9:16, sem
+     áudio) no lugar da foto; o comentário no HTML tem a tag `<video>` pronta, e o botão de
+     pausar aparece sozinho.
+   - Fotos dela dançando: a página ainda não tem nenhuma foto de movimento. As do ensaio
+     são retratos posados, por isso não entraram no portfólio, que pede palco, aula e
+     bastidores.
    - `palco-01.jpg`, `bastidores-01.jpg`, `aula-01.jpg`, `evento-01.jpg` 960x1200
    - `reel-*.jpg` capas verticais 720x1280 para os links de Reels/TikTok
    - `depo-1.jpg`, `depo-2.jpg`, `depo-3.jpg` e `depo-iniciante.jpg`: fotos quadradas
