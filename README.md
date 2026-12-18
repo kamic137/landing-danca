@@ -26,9 +26,9 @@ landing-danca/
 ├── js/
 │   └── script.js           # CONFIG do WhatsApp no topo + blocos independentes
 └── img/
-    ├── professora.webp     # hero da principal: recorte (fundo transparente), 1170 px
+    ├── professora.webp     # hero da principal: recorte (fundo transparente), 1377 px
     ├── professora-720.webp # o mesmo recorte em 720 px (celular)
-    ├── debutantes.webp     # hero da página de debutantes: recorte, 1261 px
+    ├── debutantes.webp     # hero da página de debutantes: recorte, 1483 px
     ├── debutantes-720.webp # o mesmo recorte em 720 px (celular)
     ├── sobre.webp          # foto do Sobre: recorte em 4:5 sobre o vinho da moldura
     ├── celular.webp        # capa da tela do celular (Depoimentos)
