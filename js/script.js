@@ -420,6 +420,7 @@ bloco('portfólio', () => {
   const botoes = document.querySelectorAll('.filtro');
   const itens = document.querySelectorAll('.obra');
   const status = document.getElementById('galeriaStatus');
+  const galeria = document.getElementById('galeria');
   if (!botoes.length) return;
 
   botoes.forEach(botao => {
@@ -427,6 +428,7 @@ bloco('portfólio', () => {
       const filtro = botao.dataset.filtro;
       botoes.forEach(b => b.setAttribute('aria-pressed', String(b === botao)));
 
+      if (galeria) galeria.scrollLeft = 0;   // no celular é uma fileira: volta ao começo
       let visiveis = 0;
       itens.forEach(item => {
         const categorias = (item.dataset.categoria || '').split(/\s+/);

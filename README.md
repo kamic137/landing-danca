@@ -246,6 +246,9 @@ da página gera mais conversas.
   ajustam sozinhos. A ação do card fica em `<a class="cartao-acao">`.
 - **Nova turma**: duplique um `<li class="turma cartao">`. No computador é uma grade que se
   completa sozinha; no celular e no tablet, uma lista com dia e hora ao lado do nome.
+- **Portfólio e passos no celular**: abaixo de 700 px a galeria é uma fileira que se arrasta
+  para o lado, com o que já tem foto ou capa na frente; abaixo de 860 px os três passos do
+  "Como funciona" ficam num bloco só.
 - **Nova opção na escolha rápida**: duplique um `<a class="escolha">` e troque `data-wa`,
   `data-wa-servico` e os textos.
 - **Ícones**: estão no sprite SVG no topo do `<body>` (Lucide, licença ISC, e os de marca).
