@@ -159,10 +159,12 @@ Tudo que falta está entre colchetes. No navegador, os trechos pendentes aparece
 contorno tracejado azul gelo (`<span class="ph">`). Ao preencher, apague o `span` e deixe
 só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `debutantes.html`.
 
-1. **WhatsApp**: `js/script.js`, objeto `CONFIG.whatsapp` (DDI + DDD + número, só
-   dígitos). As mensagens prontas ficam em `CONFIG.mensagens`. Todo link com `data-wa`
-   usa esse número. `data-wa="experimental"`, `"orcamento"` e `"turma"` montam a mensagem
-   com o texto de `data-wa-servico`.
+1. **WhatsApp**: o número já está em `js/script.js` (`CONFIG.whatsapp`, DDI + DDD +
+   número, só dígitos) e escrito no rodapé das duas páginas e no JSON-LD. As mensagens
+   ficam em `CONFIG.mensagens` e já abrem com linhas para a pessoa completar (dia
+   preferido, data da festa). Todo link com `data-wa="chave"` usa a mensagem daquela
+   chave; `experimental`, `orcamento` e `turma` encaixam o texto de `data-wa-servico`, e
+   `debutante` é a do orçamento de 15 anos.
 2. **Nome, cidade e domínio**: `<title>`, metas de SEO e Open Graph, JSON-LD, pílula do
    header, menu lateral (perfil), tela de carregamento, linha acima do título do
    hero, assinatura do hero e rodapé, nas duas páginas. Enquanto o domínio estiver
@@ -217,6 +219,9 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
 14. **Textos**: bio, formação e experiência de palco (no bento do Sobre), estilos e locais.
 15. **Depoimentos**: todos são exemplos. Publique só relatos reais, com autorização. Os
     balões da tela do celular repetem trechos dos relatos: ao trocar um relato, troque o balão.
+16. **O que está incluso** (`debutantes.html`, seção `#familia`): número de ensaios, o que é
+    combinado à parte e se os pais podem assistir aos ensaios (pergunta do FAQ). Os outros
+    itens saíram dos textos da página; confirme todos, porque ali viram promessa.
 
 ## Medição
 

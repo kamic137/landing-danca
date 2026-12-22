@@ -23,6 +23,7 @@
    08. SEÇÃO: Sobre mim + Bento 2x2
    09. Vitrine (carrossel de cards) + SEÇÃO: Modalidades
    10. SEÇÃO: Depoimentos (números, celular, relatos)
+   10b. SEÇÃO: Para a família (página de debutantes)
    11. SEÇÃO: Portfólio
    12. SEÇÃO: Turmas e horários + Como funciona
    13. SEÇÃO: FAQ
@@ -2659,6 +2660,78 @@ html:not(.js) .vitrine-controles {
 }
 
 /* === FIM: DEPOIMENTOS === */
+
+
+/* === 10b. SEÇÃO: PARA A FAMÍLIA (só em debutantes.html) =================
+   Texto para quem contrata, à esquerda, e a lista do que está incluso num
+   card vinho, à direita. */
+.familia-grade {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.familia .btn {
+  margin-top: 1.75rem;
+}
+
+.incluso {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgb(181 207 224 / 0.2);
+  border-radius: var(--raio-bento);
+  background: linear-gradient(165deg, var(--vinho), var(--vinho-fundo) 85%);
+}
+
+.incluso-lista li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgb(181 207 224 / 0.16);
+}
+
+.incluso-lista li:first-child {
+  padding-top: 0;
+}
+
+.incluso-lista svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.2rem;
+  color: var(--gelo);
+}
+
+.incluso-lista strong,
+.incluso-parte strong {
+  display: block;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.incluso-lista div > span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  color: rgb(245 247 250 / 0.8);
+}
+
+.incluso-parte {
+  padding-top: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.incluso-parte .ph {
+  display: inline-block;
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 900px) {
+  .familia-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(3rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+}
+/* === FIM: PARA A FAMÍLIA === */
 
 
 /* === 11. SEÇÃO: PORTFÓLIO ================================================ */

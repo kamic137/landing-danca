@@ -23,16 +23,19 @@
 
 /* === 0. CONFIG =========================================================== */
 const CONFIG = {
-  // [PREENCHER] Número com DDI + DDD, só dígitos. Ex.: 5511987654321
-  whatsapp: '5500000000000',
+  // Número com DDI + DDD, só dígitos
+  whatsapp: '5527998731682',
 
-  // Mensagens que já chegam escritas no WhatsApp. Use {chave} para inserir dados.
+  // Mensagens que já chegam escritas no WhatsApp. Use {chave} para inserir dados
+  // e \n para pular linha. As linhas que terminam em ":" ou "?" são para a pessoa
+  // completar: poucas e curtas, só o que evita a primeira ida e volta.
   mensagens: {
     padrao: 'Olá! Vi seu site e quero saber mais sobre as aulas de dança.',
-    agendar: 'Olá! Vi seu site e quero agendar uma aula experimental.',
-    experimental: 'Olá! Vi seu site e quero agendar uma aula experimental ({servico}).',
-    orcamento: 'Olá! Vi seu site e quero um orçamento de {servico}.',
-    turma: 'Olá! Vi seu site e quero reservar uma vaga na turma de {servico}. Ainda tem vaga?',
+    agendar: 'Olá! Vi seu site e quero agendar uma aula experimental.\n\nEstilo (forró, samba raiz ou FitDance): \nJá dancei antes? \nMelhor dia e horário: ',
+    experimental: 'Olá! Vi seu site e quero agendar uma aula experimental ({servico}).\n\nO que quero aprender: \nJá dancei antes? \nMelhor dia e horário: ',
+    debutante: 'Olá! Vi seu site e quero um orçamento de coreografia para debutante.\n\nData da festa: \nCidade e local: \nQuantas pessoas vão dançar: \nMúsica (se já tiver): ',
+    orcamento: 'Olá! Vi seu site e quero um orçamento de {servico}.\n\nData: \nCidade e local: \nTipo de evento e número de pessoas: ',
+    turma: 'Olá! Vi seu site e quero reservar uma vaga na turma de {servico}. Ainda tem vaga?\n\nJá dancei antes? ',
     duvida: 'Olá! Vi seu site e tenho uma dúvida:',
     servico: 'Olá! Vi seu site e quero saber valores e horários de: {servico}.'
   }
