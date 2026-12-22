@@ -101,7 +101,7 @@ npx @lhci/cli@0.17.0 autorun
 
 ## Ordem das seções (index.html)
 
-1. **Hero** em camadas, com "Aulas de forró, samba raiz e FitDance em [CIDADE]" acima do título.
+1. **Hero** em camadas, com "Aulas de forró, samba raiz e FitDance em Pancas, ES" acima do título.
 2. **Faixa de prova**: números, logo abaixo do hero.
 3. **Nunca dançou?**: responde à objeção mais comum.
 4. **Modalidades**, com preço (turmas primeiro).
@@ -165,10 +165,8 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    preferido, data da festa). Todo link com `data-wa="chave"` usa a mensagem daquela
    chave; `experimental`, `orcamento` e `turma` encaixam o texto de `data-wa-servico`, e
    `debutante` é a do orçamento de 15 anos.
-2. **Cidade e domínio** (o nome, Julia Limzz, já está em todos os lugares): `[CIDADE]` e
-   `[CIDADE/REGIÃO]` aparecem no `<title>`, nas metas de SEO e Open Graph, no JSON-LD, na
-   linha acima do título do hero, no menu lateral, na assinatura do hero e no rodapé, nas
-   duas páginas. Enquanto o domínio estiver `[SEU-DOMINIO.com.br]`, o Lighthouse marca o
+2. **Domínio** (nome, cidade e local já estão preenchidos: Julia Limzz, Pancas, ES, CT
+   Funcional Cross): enquanto estiver `[SEU-DOMINIO.com.br]`, o Lighthouse marca o
    `canonical` como inválido (é o único ponto que tira a nota de SEO de 100). O domínio
    também vai no `sitemap.xml` e no `robots.txt` (tire o `#` da linha do sitemap).
 3. **Palavra gigante do hero**: "dança" na principal e "festa" na de debutantes
@@ -205,15 +203,16 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    e o da coreografia de debutante, nas duas páginas). A capa aparece sozinha e o player só
    carrega no clique.
 8. **Reels e TikTok**: troque o `href` do link e coloque uma capa.
-9. **Redes sociais**: Instagram, TikTok e YouTube (contato, rodapé, menu lateral e JSON-LD).
+9. **Redes sociais**: o Instagram (`@julialzz1`) já está em todos os links. Faltam TikTok e
+   YouTube (contato, rodapé e JSON-LD); se ela não usar, apague os links.
 10. **Números** (faixa de prova): anos de dança, alunos e coreografias. Só dados reais: número pequeno ou
     incerto atrapalha mais do que ajuda, então apague o bloco dele.
 11. **Turmas da semana**: cada turma é um card com selo de nível, dia, horário e
     "Reservar vaga". O `data-wa-servico` entra na mensagem ("quero reservar uma vaga na
     turma de samba raiz do zero, segunda e quarta às 19h"). Use só os quatro níveis do
     comentário no HTML; eles também aparecem em "Qual turma é a minha?" no FAQ.
-12. **Como chegar**: no link do card "Estúdio", troque `[ENDEREÇO+DO+ESTÚDIO]` pelo
-    endereço com `+` no lugar dos espaços.
+12. **Onde eu atendo**: o CT já tem endereço e link do Google Maps (o `query_place_id` abre
+    a ficha do lugar). Faltam os bairros ou cidades do atendimento a domicílio.
 13. **FAQ**: além das respostas antigas, preencha formas de pagamento, idade mínima e o
     que acontece quando a pessoa falta.
 14. **Textos**: bio, formação e experiência de palco (no bento do Sobre), estilos e locais.
