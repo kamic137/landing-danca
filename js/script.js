@@ -283,6 +283,7 @@ bloco('menu lateral', () => {
       const lista = document.getElementById(abre.getAttribute('aria-controls'));
       const vaiAbrir = abre.getAttribute('aria-expanded') !== 'true';
       abre.setAttribute('aria-expanded', String(vaiAbrir));
+      delete abre.closest('.lateral-grupo').dataset.auto;   // escolha da pessoa: o bloco 4 não mexe mais
       if (lista) lista.classList.toggle('aberta', vaiAbrir);
       return;
     }
@@ -364,27 +365,42 @@ bloco('menu ativo', () => {
     porId.get(id).push(link);
   });
 
+  // Fecha a marca anterior. Uma lista que abriu sozinha também fecha sozinha
+  // (data-auto); a que a pessoa abriu no botão fica como ela deixou.
+  let atual = null;
+  function limpar() {
+    atual = null;
+    links.forEach(link => {
+      link.classList.remove('ativo');
+      link.removeAttribute('aria-current');
+      const grupo = link.closest('.lateral-grupo');
+      if (grupo && 'auto' in grupo.dataset) mostrarSub(grupo, false);
+    });
+  }
+
+  function mostrarSub(grupo, mostrar) {
+    const abre = grupo.querySelector('.lateral-abre');
+    const lista = grupo.querySelector('.lateral-sub');
+    if (!abre || !lista) return;
+    if (mostrar === (abre.getAttribute('aria-expanded') === 'true')) return;
+    abre.setAttribute('aria-expanded', String(mostrar));
+    lista.classList.toggle('aberta', mostrar);
+    if (mostrar) grupo.dataset.auto = '';
+    else delete grupo.dataset.auto;
+  }
+
   const observadorSecoes = new IntersectionObserver(entradas => {
-    entradas.forEach(entrada => {
-      const atuais = porId.get(entrada.target.id);
-      if (!atuais || !entrada.isIntersecting) return;
-      links.forEach(l => {
-        l.classList.remove('ativo');
-        l.removeAttribute('aria-current');
-      });
-      atuais.forEach(link => {
-        link.classList.add('ativo');
-        link.setAttribute('aria-current', 'location');
-        const grupo = link.closest('.lateral-grupo');
-        if (grupo) {
-          const abre = grupo.querySelector('.lateral-abre');
-          const lista = grupo.querySelector('.lateral-sub');
-          if (abre && lista) {
-            abre.setAttribute('aria-expanded', 'true');
-            lista.classList.add('aberta');
-          }
-        }
-      });
+    // Primeiro quem saiu, depois quem entrou: no hero e nas seções sem link nada fica marcado
+    if (entradas.some(e => !e.isIntersecting && e.target.id === atual)) limpar();
+    const nova = entradas.filter(e => e.isIntersecting).pop();
+    if (!nova) return;
+    limpar();
+    atual = nova.target.id;
+    porId.get(atual).forEach(link => {
+      link.classList.add('ativo');
+      link.setAttribute('aria-current', 'location');
+      const grupo = link.closest('.lateral-grupo');
+      if (grupo) mostrarSub(grupo, true);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
 

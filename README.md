@@ -21,6 +21,8 @@ landing-danca/
 ├── .github/workflows/
 │   └── verificacao.yml     # roda html-validate e Lighthouse em todo PR e push na main
 ├── fonts/                  # Plus Jakarta Sans e Instrument Serif (woff2, licença OFL)
+├── scripts/
+│   └── copiar-previa.sh    # copia a landing para uma prévia em outro site, com noindex
 ├── css/
 │   └── style.css           # tokens no :root (cores, fontes, medidas) + uma parte por seção
 ├── js/
@@ -28,9 +30,10 @@ landing-danca/
 └── img/
     ├── professora.webp     # hero da principal: recorte (fundo transparente), 1377 px
     ├── professora-720.webp # o mesmo recorte em 720 px (celular)
-    ├── debutantes.webp     # hero da página de debutantes: recorte, 1483 px
+    ├── debutantes.webp     # hero da página de debutantes: recorte, 1500 px
     ├── debutantes-720.webp # o mesmo recorte em 720 px (celular)
     ├── sobre.webp          # foto do Sobre: recorte em 4:5 sobre o vinho da moldura
+    ├── ensaio-1.webp a -3  # retratos do portfólio (720x900, fundo vinho já embutido)
     ├── celular.webp        # capa da tela do celular (Depoimentos)
     ├── menu-card.webp      # foto do card de aula experimental no menu lateral
     ├── avatar.webp         # rosto recortado (160x160) para o perfil do menu lateral
@@ -85,7 +88,11 @@ na `main`:
   (`lighthouserc.json`). Os relatórios completos ficam em Actions > a execução >
   Artifacts, por 14 dias.
 
-Para rodar o mesmo localmente:
+**Prévia para mostrar a alguém.** `scripts/copiar-previa.sh <pasta> <endereço>` copia a
+landing para uma pasta de outro site, com `noindex` nas duas páginas e o endereço real nas
+prévias de link. Não escreva o endereço da prévia neste repositório.
+
+Para rodar a verificação localmente:
 
 ```bash
 npx html-validate index.html debutantes.html 404.html
@@ -179,10 +186,11 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    - Tela do celular (Depoimentos): o ideal é um vídeo vertical curto de aula (9:16, sem
      áudio) no lugar da foto; o comentário no HTML tem a tag `<video>` pronta, e o botão de
      pausar aparece sozinho.
-   - Fotos dela dançando: a página ainda não tem nenhuma foto de movimento. As do ensaio
-     são retratos posados, por isso não entraram no portfólio, que pede palco, aula e
-     bastidores.
-   - `palco-01.jpg`, `bastidores-01.jpg`, `aula-01.jpg`, `evento-01.jpg` 960x1200
+   - Fotos dela dançando: a página ainda não tem nenhuma foto de movimento. Três
+     retratos do ensaio ocupam lugares do portfólio, identificados como "Ensaio
+     fotográfico". Quando houver fotos de palco, bastidores e festa, troque-os.
+   - `aula-01.jpg`, e depois `palco-01.jpg`, `bastidores-01.jpg`, `evento-01.jpg`: 960x1200,
+     com o rosto na parte de cima (é a que o corte preserva)
    - `reel-*.jpg` capas verticais 720x1280 para os links de Reels/TikTok
    - `depo-1.jpg`, `depo-2.jpg`, `depo-3.jpg` e `depo-iniciante.jpg`: fotos quadradas
      96x96 de quem deu o depoimento. Sem foto, o círculo fica com o ícone.
@@ -229,8 +237,10 @@ da página gera mais conversas.
   tiver overline ou título de seção, o conteúdo entra em cascata sozinho.
   `data-reveal-group` numa lista faz os filhos entrarem um de cada vez. Não precisa de
   nenhuma outra classe.
-- **Novo serviço ou nova turma**: duplique um card da vitrine. O carrossel, o contador e as
-  setas se ajustam sozinhos. A ação do card fica em `<a class="cartao-acao">`.
+- **Novo serviço**: duplique um card da vitrine. O carrossel, o contador e as setas se
+  ajustam sozinhos. A ação do card fica em `<a class="cartao-acao">`.
+- **Nova turma**: duplique um `<li class="turma cartao">`. No computador é uma grade que se
+  completa sozinha; no celular e no tablet, uma lista com dia e hora ao lado do nome.
 - **Nova opção na escolha rápida**: duplique um `<a class="escolha">` e troque `data-wa`,
   `data-wa-servico` e os textos.
 - **Ícones**: estão no sprite SVG no topo do `<body>` (Lucide, licença ISC, e os de marca).
@@ -239,9 +249,9 @@ da página gera mais conversas.
   o mesmo `<g fill="none" stroke="currentColor" ...>` dos outros. Se usar o ícone nas duas
   páginas, inclua o símbolo nas duas.
 - **Card no bento**: xadrez de 4 cards (vinho, preto, preto, vinho). Para mais cards,
-  mantenha a alternância.
+  mantenha a alternância. O ícone (`.bento-ico`) é só ilustração: os cards não são links.
 - **Novo item no portfólio**: duplique um `<figure class="obra">`. Categorias:
-  `apresentacoes`, `aulas`, `bastidores`. `.obra-larga` ocupa 2 colunas e `.obra-alta`
+  `apresentacoes`, `aulas`, `bastidores`, `ensaio`. `.obra-larga` ocupa 2 colunas e `.obra-alta`
   ocupa 2 linhas. Os subitens do menu lateral com `data-filtro-link` abrem o portfólio
   já filtrado.
 - **Nova pergunta no FAQ**: duplique um `.faq-item` e troque os ids `faq-b-N` e `faq-p-N`.
@@ -284,9 +294,9 @@ da página gera mais conversas.
   e a Instrument itálica, que aparecem na primeira tela, são pré-carregadas no `<head>`.
   As fontes reserva (Arial e Times) foram calibradas com esses arquivos, então o texto não
   pula quando a fonte chega. Licenças em `fonts/OFL-*.txt`.
-- Não há biblioteca de ícones: o sprite com 25 ícones tem cerca de 7 KB. O JavaScript
-  baixado pela página caiu de 136 KB para 23 KB quando o Lucide saiu.
-- A foto do hero é pré-carregada no `<head>`. O recorte em WebP tem 160 KB (1200 px),
-  77 KB (720 px) e 32 KB (400 px).
+- Não há biblioteca de ícones: os 32 ícones ficam num sprite SVG dentro do HTML, e a
+  página baixa um único arquivo de JavaScript, de cerca de 30 KB sem compressão.
+- A foto do hero é pré-carregada no `<head>`. O recorte em WebP tem 312 KB (1377 px,
+  computador) e 112 KB (720 px, celular).
 - CSS e JS estão sem minificar para facilitar a edição. Cloudflare Pages e Netlify fazem a
   compressão sozinhos.
