@@ -716,17 +716,14 @@
          ===================================================================== -->
     <section class="secao depoimentos" id="depoimentos" aria-labelledby="depoimentos-titulo">
       <div class="container depoimentos-grade">
-        <!-- Celular com a prévia de uma aula. A capa é uma foto recortada (fundo transparente
-             sobre o vinho da tela); para mostrar uma aula de verdade, troque o <img> por um
-             vídeo vertical curto (9:16, sem áudio):
-             <video autoplay muted loop playsinline preload="metadata" poster="img/celular.webp">
-               <source src="img/aula-vertical.mp4" type="video/mp4">
-             </video>
-             O botão de pausar aparece sozinho (js/script.js, bloco 9). -->
+        <!-- Celular com um trecho de aula em loop. O vídeo é vertical (9:16), sem áudio, só carrega
+             quando chega perto da tela e ganha o botão de pausar sozinho (js/script.js, bloco 9). -->
         <div class="celular-coluna" data-reveal>
           <div class="celular">
             <div class="celular-tela" data-pausa>
-              <img class="celular-capa" src="img/celular.webp" alt="" width="1000" height="1500" loading="lazy" decoding="async">
+              <video muted loop playsinline controls preload="none" poster="img/aula-vertical.webp" width="608" height="1080" aria-label="Julia Limzz dançando à frente da turma num aulão de FitDance" data-ao-ver>
+                <source src="video/aula-vertical.mp4" type="video/mp4">
+              </video>
               <span class="celular-selo"><span class="ponto-vivo" aria-hidden="true"></span>Aulas abertas</span>
 
               <!-- Balões decorativos: trechos dos relatos da seção, como comentários ao vivo -->
@@ -768,16 +765,8 @@
               </figcaption>
             </figure>
 
-            <!-- Relato em destaque com vídeo: o trecho da dança no próprio evento -->
+            <!-- Relato em destaque. A valsa de verdade está no portfólio: não junte o vídeo a um relato de exemplo -->
             <figure class="relato relato-destaque">
-              <!-- Troque data-youtube="" pelo ID do vídeo da valsa ou da coreografia da debutante (ou use um <video controls preload="none" poster="...">) -->
-              <button type="button" class="midia midia-16x9 yt relato-midia" data-youtube="" aria-label="Assistir à coreografia da debutante">
-                <span class="vaga" aria-hidden="true">
-                  <svg class="ico-vaga" aria-hidden="true"><use href="#i-clapperboard"/></svg>
-                  <span>[VÍDEO DA COREOGRAFIA DE DEBUTANTE]</span>
-                </span>
-                <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-              </button>
               <blockquote>
                 <p>Ela criou uma coreografia com a minha cara para a valsa e a entrada, e ensaiou com toda a paciência do mundo comigo e com a minha família. Os convidados comentam até hoje.</p>
               </blockquote>
@@ -823,6 +812,8 @@
          e use data-categoria="nova" nos itens.
 
          Tipos de item:
+         - Vídeo do site: <video data-ao-ver> dentro de .midia com data-pausa. Toca sem som
+           quando aparece na tela e ganha o botão de pausar.
          - YouTube: botão .yt com data-youtube="ID_DO_VIDEO". O vídeo só carrega
            quando a pessoa clica (a página continua leve).
          - Reels/TikTok: link para o vídeo com uma capa (foto) por cima.
@@ -854,30 +845,24 @@
              src, o alt, a legenda e a data-categoria (apresentacoes, aulas, bastidores ou ensaio). -->
         <div class="galeria" id="galeria" data-reveal-group>
 
-          <!-- Vídeo YouTube (horizontal, largo) -->
+          <!-- Vídeo do próprio site (horizontal, largo), sem áudio e em loop -->
           <figure class="obra obra-larga" data-categoria="apresentacoes">
-            <!-- Troque data-youtube="" pelo ID do vídeo (o trecho depois de watch?v=) -->
-            <button type="button" class="midia midia-16x9 yt" data-youtube="" aria-label="Assistir: [NOME DO SHOW OU EVENTO]">
-              <span class="vaga" aria-hidden="true">
-                <svg class="ico-vaga" aria-hidden="true"><use href="#i-youtube"/></svg>
-                <span>[INSERIR VÍDEO DO YOUTUBE]</span>
-              </span>
-              <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-            </button>
-            <figcaption><strong><span class="ph">[Nome do show ou evento]</span></strong> Apresentação</figcaption>
+            <div class="midia midia-16x9" data-pausa>
+              <video muted loop playsinline controls preload="none" poster="img/valsa-15-anos.webp" width="960" height="540" aria-label="Trecho de uma valsa de 15 anos: um giro e a queda no fim, com luzes e fumaça ao fundo" data-ao-ver>
+                <source src="video/valsa-15-anos.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Valsa de 15 anos</strong> Apresentação</figcaption>
           </figure>
 
-          <!-- Reels / TikTok (vertical) -->
+          <!-- Vídeo do próprio site (vertical), sem áudio e em loop -->
           <figure class="obra obra-alta" data-categoria="aulas">
-            <a class="midia midia-9x16" href="https://www.instagram.com/reel/[ID]" target="_blank" rel="noopener noreferrer" aria-label="Ver Reels da turma de FitDance no Instagram">
-              <!-- Capa: <img src="img/reel-fitdance.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async"> -->
-              <span class="vaga" aria-hidden="true">
-                <svg class="ico-vaga" aria-hidden="true"><use href="#i-instagram"/></svg>
-                <span>[LINK DO REELS + CAPA]</span>
-              </span>
-              <span class="play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-            </a>
-            <figcaption><strong>Turma de FitDance</strong> Aula</figcaption>
+            <div class="midia midia-9x16" data-pausa>
+              <video muted loop playsinline controls preload="none" poster="img/aulao-fitdance.webp" width="608" height="1080" aria-label="Turma dançando ao ar livre num aulão de FitDance, com as serras de Pancas ao fundo" data-ao-ver>
+                <source src="video/aulao-fitdance.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption><strong>Aulão de FitDance</strong> Aula</figcaption>
           </figure>
 
           <!-- Foto -->
@@ -924,13 +909,9 @@
           <!-- Foto -->
           <figure class="obra" data-categoria="aulas">
             <div class="midia midia-4x5">
-              <!-- <img src="img/aula-01.jpg" alt="[Descreva a cena]" width="960" height="1200" loading="lazy" decoding="async"> -->
-              <span class="vaga" aria-hidden="true">
-                <svg class="ico-vaga" aria-hidden="true"><use href="#i-image"/></svg>
-                <span>[INSERIR FOTO DE AULA]</span>
-              </span>
+              <img src="img/aulao.webp" alt="Aulão ao ar livre: Julia Limzz, de costas, puxa a coreografia para a turma, com uma serra de pedra ao fundo" width="512" height="640" loading="lazy" decoding="async">
             </div>
-            <figcaption><strong>Aula particular no CT</strong> Aula</figcaption>
+            <figcaption><strong>Aulão Outubro Rosa</strong> Aula</figcaption>
           </figure>
 
           <!-- Foto -->

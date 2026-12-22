@@ -23,17 +23,18 @@ if [[ -e $destino ]] && ! grep -qs 'Prévia: acesso só por link\|Cópia na S.A.
 fi
 rm -rf "$destino"
 mkdir -p "$destino"
-cp -R "$origem"/{index.html,debutantes.html,favicon.svg,css,js,fonts,img} "$destino/"
+cp -R "$origem"/{index.html,debutantes.html,favicon.svg,css,js,fonts,img,video} "$destino/"
 rm -f "$destino/img/.gitkeep"
 
-# As imagens ficam semanas no cache do navegador: a versão no endereço faz quem
-# já abriu a prévia receber as fotos novas
+# Os arquivos ficam no cache do navegador (imagens e vídeos, por semanas): a versão no
+# endereço faz quem já abriu a prévia receber tudo novo
 versao=$(git -C "$origem" rev-parse --short HEAD)
 
 for pagina in index.html debutantes.html; do
   ENDERECO=$endereco VERSAO=$versao perl -0pi -e '
     s{https://\[SEU-DOMINIO\.com\.br\]/}{$ENV{ENDERECO}/}g;
-    s{(img/[\w-]+\.(?:webp|jpe?g|png))(?![\w?])}{$1?v=$ENV{VERSAO}}g;
+    s{((?:img|video)/[\w-]+\.(?:webp|jpe?g|png|mp4))(?![\w?])}{$1?v=$ENV{VERSAO}}g;
+    s{((?:href|src)=")(css/style\.css|js/script\.js)"}{$1$2?v=$ENV{VERSAO}"}g;
     s{(<meta name="viewport"[^>]*>)}{$1\n  <!-- Prévia: acesso só por link, fora das buscas -->\n  <meta name="robots" content="noindex, nofollow" />};
   ' "$destino/$pagina"
   grep -q 'content="noindex, nofollow"' "$destino/$pagina" || { echo "$pagina ficou sem noindex" >&2; exit 1; }

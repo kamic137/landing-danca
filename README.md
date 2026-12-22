@@ -27,6 +27,10 @@ landing-danca/
 │   └── style.css           # tokens no :root (cores, fontes, medidas) + uma parte por seção
 ├── js/
 │   └── script.js           # CONFIG do WhatsApp no topo + blocos independentes
+├── video/                  # trechos curtos em loop, sem áudio (a capa de cada um está em img/)
+│   ├── aula-vertical.mp4   # tela do celular (Depoimentos), 9:16
+│   ├── aulao-fitdance.mp4  # portfólio, 9:16
+│   └── valsa-15-anos.mp4   # portfólio e seção "Na festa" da debutantes.html, 16:9
 └── img/
     ├── professora.webp     # hero da principal: recorte (fundo transparente), 1377 px
     ├── professora-720.webp # o mesmo recorte em 720 px (celular)
@@ -34,7 +38,8 @@ landing-danca/
     ├── debutantes-720.webp # o mesmo recorte em 720 px (celular)
     ├── sobre.webp          # foto do Sobre: recorte em 4:5 sobre o vinho da moldura
     ├── ensaio-1.webp a -3  # retratos do portfólio (720x900, fundo vinho já embutido)
-    ├── celular.webp        # capa da tela do celular (Depoimentos)
+    ├── aulao.webp          # portfólio: aulão Outubro Rosa, recorte sem as crianças da foto original
+    ├── aula-vertical.webp, aulao-fitdance.webp, valsa-15-anos.webp # capas dos vídeos
     ├── menu-card.webp      # foto do card de aula experimental no menu lateral
     ├── avatar.webp         # rosto recortado (160x160) para o perfil do menu lateral
     ├── apple-touch-icon.png # ícone do atalho na tela inicial do iPhone (180x180)
@@ -115,7 +120,7 @@ npx @lhci/cli@0.17.0 autorun
 11. **Contato** com escolha rápida.
 
 A **debutantes.html** segue a lógica do público de eventos: hero com orçamento,
-depoimento da debutante, como funciona (da música ao ensaio final no local), dúvidas e
+vídeo da valsa, depoimento da debutante, como funciona (da música ao ensaio final no local), dúvidas e
 escolha rápida (coreografia para debutante ou dúvida).
 
 ## Direção visual
@@ -183,14 +188,15 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
      do celular, card e avatar do menu. Para trocar uma delas, exporte um recorte com fundo
      transparente no mesmo tamanho (no hero, com a base esfumada) e ajuste `width`,
      `height` e o `srcset` no HTML.
-   - Tela do celular (Depoimentos): o ideal é um vídeo vertical curto de aula (9:16, sem
-     áudio) no lugar da foto; o comentário no HTML tem a tag `<video>` pronta, e o botão de
-     pausar aparece sozinho.
-   - Fotos dela dançando: a página ainda não tem nenhuma foto de movimento. Três
-     retratos do ensaio ocupam lugares do portfólio, identificados como "Ensaio
-     fotográfico". Quando houver fotos de palco, bastidores e festa, troque-os.
-   - `aula-01.jpg`, e depois `palco-01.jpg`, `bastidores-01.jpg`, `evento-01.jpg`: 960x1200,
-     com o rosto na parte de cima (é a que o corte preserva)
+   - Vídeos do site (`video/`): trechos de 5 a 9 segundos, sem áudio. Para trocar, mantenha
+     o nome do arquivo e exporte também a capa em `img/`. Cada um só carrega quando aparece
+     na tela, para quando sai e tem botão de pausar.
+   - Autorização: só publique imagem de aula ou festa com o ok de quem aparece e, no caso de
+     menores de idade, dos responsáveis. A valsa não deve ficar junto de um relato de exemplo.
+   - Fotos dela dançando: já há uma do aulão. Faltam fotos de palco e bastidores; três
+     retratos do ensaio ocupam lugares do portfólio até lá.
+   - `palco-01.jpg`, `bastidores-01.jpg`, `evento-01.jpg`: 960x1200, com o rosto na parte de
+     cima (é a que o corte preserva)
    - `reel-*.jpg` capas verticais 720x1280 para os links de Reels/TikTok
    - `depo-1.jpg`, `depo-2.jpg`, `depo-3.jpg` e `depo-iniciante.jpg`: fotos quadradas
      96x96 de quem deu o depoimento. Sem foto, o círculo fica com o ícone.
@@ -199,9 +205,8 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    - `apple-touch-icon.png` 180x180
    Ao colocar uma foto ou capa antes da vaga (como nos comentários do HTML), a vaga some
    sozinha.
-7. **Vídeos do YouTube**: preencha `data-youtube="ID"` nos botões `.yt` (dois no portfólio
-   e o da coreografia de debutante, nas duas páginas). A capa aparece sozinha e o player só
-   carrega no clique.
+7. **Vídeo do YouTube**: preencha `data-youtube="ID"` no botão `.yt` do portfólio. A capa
+   aparece sozinha e o player só carrega no clique.
 8. **Reels e TikTok**: troque o `href` do link e coloque uma capa.
 9. **Redes sociais**: o Instagram (`@julialzz1`) já está em todos os links. Faltam TikTok e
    YouTube (contato, rodapé e JSON-LD); se ela não usar, apague os links.
