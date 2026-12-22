@@ -1,4 +1,4 @@
-# Landing page: [NOME DA DANÇARINA]
+# Landing page: Julia Limzz
 
 Landing page de divulgação de uma dançarina e professora de forró, samba raiz e FitDance
 (só o FitDance com certificado), com uma página extra para coreografias de debutantes.
@@ -21,6 +21,8 @@ landing-danca/
 ├── .github/workflows/
 │   └── verificacao.yml     # roda html-validate e Lighthouse em todo PR e push na main
 ├── fonts/                  # Plus Jakarta Sans e Instrument Serif (woff2, licença OFL)
+├── scripts/
+│   └── copiar-previa.sh    # copia a landing para uma prévia em outro site, com noindex
 ├── css/
 │   └── style.css           # tokens no :root (cores, fontes, medidas) + uma parte por seção
 ├── js/
@@ -28,9 +30,10 @@ landing-danca/
 └── img/
     ├── professora.webp     # hero da principal: recorte (fundo transparente), 1377 px
     ├── professora-720.webp # o mesmo recorte em 720 px (celular)
-    ├── debutantes.webp     # hero da página de debutantes: recorte, 1483 px
+    ├── debutantes.webp     # hero da página de debutantes: recorte, 1500 px
     ├── debutantes-720.webp # o mesmo recorte em 720 px (celular)
     ├── sobre.webp          # foto do Sobre: recorte em 4:5 sobre o vinho da moldura
+    ├── ensaio-1.webp a -3  # retratos do portfólio (720x900, fundo vinho já embutido)
     ├── celular.webp        # capa da tela do celular (Depoimentos)
     ├── menu-card.webp      # foto do card de aula experimental no menu lateral
     ├── avatar.webp         # rosto recortado (160x160) para o perfil do menu lateral
@@ -85,7 +88,11 @@ na `main`:
   (`lighthouserc.json`). Os relatórios completos ficam em Actions > a execução >
   Artifacts, por 14 dias.
 
-Para rodar o mesmo localmente:
+**Prévia para mostrar a alguém.** `scripts/copiar-previa.sh <pasta> <endereço>` copia a
+landing para uma pasta de outro site, com `noindex` nas duas páginas e o endereço real nas
+prévias de link. Não escreva o endereço da prévia neste repositório.
+
+Para rodar a verificação localmente:
 
 ```bash
 npx html-validate index.html debutantes.html 404.html
@@ -152,16 +159,18 @@ Tudo que falta está entre colchetes. No navegador, os trechos pendentes aparece
 contorno tracejado azul gelo (`<span class="ph">`). Ao preencher, apague o `span` e deixe
 só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `debutantes.html`.
 
-1. **WhatsApp**: `js/script.js`, objeto `CONFIG.whatsapp` (DDI + DDD + número, só
-   dígitos). As mensagens prontas ficam em `CONFIG.mensagens`. Todo link com `data-wa`
-   usa esse número. `data-wa="experimental"`, `"orcamento"` e `"turma"` montam a mensagem
-   com o texto de `data-wa-servico`.
-2. **Nome, cidade e domínio**: `<title>`, metas de SEO e Open Graph, JSON-LD, pílula do
-   header, menu lateral (perfil), tela de carregamento, linha acima do título do
-   hero, assinatura do hero e rodapé, nas duas páginas. Enquanto o domínio estiver
-   `[SEU-DOMINIO.com.br]`, o Lighthouse marca o `canonical` como inválido (é o único ponto
-   que tira a nota de SEO de 100). O domínio também vai no `sitemap.xml`, no `robots.txt`
-   (tire o `#` da linha do sitemap) e o nome no `<title>` da `404.html`.
+1. **WhatsApp**: o número já está em `js/script.js` (`CONFIG.whatsapp`, DDI + DDD +
+   número, só dígitos) e escrito no rodapé das duas páginas e no JSON-LD. As mensagens
+   ficam em `CONFIG.mensagens` e já abrem com linhas para a pessoa completar (dia
+   preferido, data da festa). Todo link com `data-wa="chave"` usa a mensagem daquela
+   chave; `experimental`, `orcamento` e `turma` encaixam o texto de `data-wa-servico`, e
+   `debutante` é a do orçamento de 15 anos.
+2. **Cidade e domínio** (o nome, Julia Limzz, já está em todos os lugares): `[CIDADE]` e
+   `[CIDADE/REGIÃO]` aparecem no `<title>`, nas metas de SEO e Open Graph, no JSON-LD, na
+   linha acima do título do hero, no menu lateral, na assinatura do hero e no rodapé, nas
+   duas páginas. Enquanto o domínio estiver `[SEU-DOMINIO.com.br]`, o Lighthouse marca o
+   `canonical` como inválido (é o único ponto que tira a nota de SEO de 100). O domínio
+   também vai no `sitemap.xml` e no `robots.txt` (tire o `#` da linha do sitemap).
 3. **Palavra gigante do hero**: "dança" na principal e "festa" na de debutantes
    (`.hero-marca`). Pode virar o nome artístico, se for curto (até 6 ou 7 letras).
 4. **Oferta da primeira aula**: garantias do hero (`.hero-garantias`), mini-card da tela
@@ -179,10 +188,11 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    - Tela do celular (Depoimentos): o ideal é um vídeo vertical curto de aula (9:16, sem
      áudio) no lugar da foto; o comentário no HTML tem a tag `<video>` pronta, e o botão de
      pausar aparece sozinho.
-   - Fotos dela dançando: a página ainda não tem nenhuma foto de movimento. As do ensaio
-     são retratos posados, por isso não entraram no portfólio, que pede palco, aula e
-     bastidores.
-   - `palco-01.jpg`, `bastidores-01.jpg`, `aula-01.jpg`, `evento-01.jpg` 960x1200
+   - Fotos dela dançando: a página ainda não tem nenhuma foto de movimento. Três
+     retratos do ensaio ocupam lugares do portfólio, identificados como "Ensaio
+     fotográfico". Quando houver fotos de palco, bastidores e festa, troque-os.
+   - `aula-01.jpg`, e depois `palco-01.jpg`, `bastidores-01.jpg`, `evento-01.jpg`: 960x1200,
+     com o rosto na parte de cima (é a que o corte preserva)
    - `reel-*.jpg` capas verticais 720x1280 para os links de Reels/TikTok
    - `depo-1.jpg`, `depo-2.jpg`, `depo-3.jpg` e `depo-iniciante.jpg`: fotos quadradas
      96x96 de quem deu o depoimento. Sem foto, o círculo fica com o ícone.
@@ -209,6 +219,9 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
 14. **Textos**: bio, formação e experiência de palco (no bento do Sobre), estilos e locais.
 15. **Depoimentos**: todos são exemplos. Publique só relatos reais, com autorização. Os
     balões da tela do celular repetem trechos dos relatos: ao trocar um relato, troque o balão.
+16. **O que está incluso** (`debutantes.html`, seção `#familia`): número de ensaios, o que é
+    combinado à parte e se os pais podem assistir aos ensaios (pergunta do FAQ). Os outros
+    itens saíram dos textos da página; confirme todos, porque ali viram promessa.
 
 ## Medição
 
@@ -229,8 +242,13 @@ da página gera mais conversas.
   tiver overline ou título de seção, o conteúdo entra em cascata sozinho.
   `data-reveal-group` numa lista faz os filhos entrarem um de cada vez. Não precisa de
   nenhuma outra classe.
-- **Novo serviço ou nova turma**: duplique um card da vitrine. O carrossel, o contador e as
-  setas se ajustam sozinhos. A ação do card fica em `<a class="cartao-acao">`.
+- **Novo serviço**: duplique um card da vitrine. O carrossel, o contador e as setas se
+  ajustam sozinhos. A ação do card fica em `<a class="cartao-acao">`.
+- **Nova turma**: duplique um `<li class="turma cartao">`. No computador é uma grade que se
+  completa sozinha; no celular e no tablet, uma lista com dia e hora ao lado do nome.
+- **Portfólio e passos no celular**: abaixo de 700 px a galeria é uma fileira que se arrasta
+  para o lado, com o que já tem foto ou capa na frente; abaixo de 860 px os três passos do
+  "Como funciona" ficam num bloco só.
 - **Nova opção na escolha rápida**: duplique um `<a class="escolha">` e troque `data-wa`,
   `data-wa-servico` e os textos.
 - **Ícones**: estão no sprite SVG no topo do `<body>` (Lucide, licença ISC, e os de marca).
@@ -239,9 +257,9 @@ da página gera mais conversas.
   o mesmo `<g fill="none" stroke="currentColor" ...>` dos outros. Se usar o ícone nas duas
   páginas, inclua o símbolo nas duas.
 - **Card no bento**: xadrez de 4 cards (vinho, preto, preto, vinho). Para mais cards,
-  mantenha a alternância.
+  mantenha a alternância. O ícone (`.bento-ico`) é só ilustração: os cards não são links.
 - **Novo item no portfólio**: duplique um `<figure class="obra">`. Categorias:
-  `apresentacoes`, `aulas`, `bastidores`. `.obra-larga` ocupa 2 colunas e `.obra-alta`
+  `apresentacoes`, `aulas`, `bastidores`, `ensaio`. `.obra-larga` ocupa 2 colunas e `.obra-alta`
   ocupa 2 linhas. Os subitens do menu lateral com `data-filtro-link` abrem o portfólio
   já filtrado.
 - **Nova pergunta no FAQ**: duplique um `.faq-item` e troque os ids `faq-b-N` e `faq-p-N`.
@@ -284,9 +302,9 @@ da página gera mais conversas.
   e a Instrument itálica, que aparecem na primeira tela, são pré-carregadas no `<head>`.
   As fontes reserva (Arial e Times) foram calibradas com esses arquivos, então o texto não
   pula quando a fonte chega. Licenças em `fonts/OFL-*.txt`.
-- Não há biblioteca de ícones: o sprite com 25 ícones tem cerca de 7 KB. O JavaScript
-  baixado pela página caiu de 136 KB para 23 KB quando o Lucide saiu.
-- A foto do hero é pré-carregada no `<head>`. O recorte em WebP tem 160 KB (1200 px),
-  77 KB (720 px) e 32 KB (400 px).
+- Não há biblioteca de ícones: os 32 ícones ficam num sprite SVG dentro do HTML, e a
+  página baixa um único arquivo de JavaScript, de cerca de 30 KB sem compressão.
+- A foto do hero é pré-carregada no `<head>`. O recorte em WebP tem 312 KB (1377 px,
+  computador) e 112 KB (720 px, celular).
 - CSS e JS estão sem minificar para facilitar a edição. Cloudflare Pages e Netlify fazem a
   compressão sozinhos.

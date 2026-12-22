@@ -1,5 +1,5 @@
 /* =========================================================================
-   LANDING PAGE: [NOME DA DANÇARINA]
+   LANDING PAGE: Julia Limzz
    Folha de estilo principal (mobile-first)
 
    Ideia visual: estúdio editorial à noite. Preto profundo como base (60%),
@@ -23,6 +23,7 @@
    08. SEÇÃO: Sobre mim + Bento 2x2
    09. Vitrine (carrossel de cards) + SEÇÃO: Modalidades
    10. SEÇÃO: Depoimentos (números, celular, relatos)
+   10b. SEÇÃO: Para a família (página de debutantes)
    11. SEÇÃO: Portfólio
    12. SEÇÃO: Turmas e horários + Como funciona
    13. SEÇÃO: FAQ
@@ -295,7 +296,7 @@ p {
 /* Seções */
 .secao {
   position: relative;
-  padding-block: clamp(5rem, 3.5rem + 6vw, 9rem);
+  padding-block: clamp(4rem, 3rem + 4.5vw, 7rem);
 }
 
 /* Overline: caixa alta, espaçamento largo e um fio antes do texto */
@@ -540,16 +541,6 @@ p {
   min-height: 44px;
   padding: 0.5rem 1.2rem;
   font-size: 0.9rem;
-}
-
-.btn-grande {
-  min-height: 58px;
-  padding: 1rem 2rem;
-  font-size: var(--t-base);
-}
-
-.btn-largo {
-  width: 100%;
 }
 
 .btn-mini {
@@ -1473,7 +1464,7 @@ body.menu-aberto .topo {
   z-index: -3;
   inset: 0;
   background:
-    radial-gradient(38% 50% at 60% 50%, rgb(86 15 26 / 0.95) 0%, rgb(86 15 26 / 0.5) 42%, transparent 74%),
+    radial-gradient(38% 50% at 66% 56%, rgb(86 15 26 / 0.95) 0%, rgb(86 15 26 / 0.5) 42%, transparent 74%),
     radial-gradient(16% 22% at 70% 28%, rgb(181 207 224 / 0.13), transparent 72%),
     radial-gradient(22% 24% at 47% 64%, rgb(181 207 224 / 0.06), transparent 70%),
     radial-gradient(60% 40% at 50% 100%, rgb(86 15 26 / 0.35), transparent 70%);
@@ -1512,8 +1503,8 @@ body.menu-aberto .topo {
   position: absolute;
   z-index: -1;
   bottom: 0;
-  left: 60%;
-  height: calc(100% - var(--altura-topo) * 0.5);
+  left: 67%;                    /* à direita e mais baixa: a palavra atrás continua legível */
+  height: calc(82% - var(--altura-topo) * 0.5);
   aspect-ratio: 1200 / 1894;
   translate: calc(-50% + var(--px, 0) * 12px) calc(var(--sy, 0) * -0.08px);
   pointer-events: none;
@@ -1659,13 +1650,9 @@ body.menu-aberto .topo {
     width: 1.75rem;
   }
 
+  /* O nome já está na pílula, logo acima */
   .hero-assinatura {
-    max-width: none;
-    text-align: left;
-  }
-
-  .hero-nome {
-    font-size: 1.5rem;
+    display: none;
   }
 
   .hero-texto {
@@ -1681,8 +1668,7 @@ body.menu-aberto .topo {
    não encostar nas linhas de texto */
 @media (min-width: 900px) and (max-width: 1279px) {
   .hero-foto {
-    left: 66%;
-    height: calc(88% - var(--altura-topo) * 0.5);
+    left: 68%;
   }
 
   .hero-texto {
@@ -2058,7 +2044,8 @@ div.midia {
   box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.85), 0 0 60px -24px rgb(181 207 224 / 0.4);
 }
 
-.bento-seta {
+/* Ícone do assunto do card (não é botão: os cards não levam a lugar nenhum) */
+.bento-ico {
   display: grid;
   place-items: center;
   width: 48px;
@@ -2066,18 +2053,11 @@ div.midia {
   border: 1px solid rgb(181 207 224 / 0.38);
   border-radius: 50%;
   color: var(--gelo);
-  transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 
-.bento-seta svg {
+.bento-ico svg {
   width: 20px;
   height: 20px;
-}
-
-.bento-card:hover .bento-seta {
-  transform: rotate(45deg);
-  background: var(--gelo);
-  color: var(--preto);
 }
 
 .bento-titulo {
@@ -2682,6 +2662,78 @@ html:not(.js) .vitrine-controles {
 /* === FIM: DEPOIMENTOS === */
 
 
+/* === 10b. SEÇÃO: PARA A FAMÍLIA (só em debutantes.html) =================
+   Texto para quem contrata, à esquerda, e a lista do que está incluso num
+   card vinho, à direita. */
+.familia-grade {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.familia .btn {
+  margin-top: 1.75rem;
+}
+
+.incluso {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid rgb(181 207 224 / 0.2);
+  border-radius: var(--raio-bento);
+  background: linear-gradient(165deg, var(--vinho), var(--vinho-fundo) 85%);
+}
+
+.incluso-lista li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid rgb(181 207 224 / 0.16);
+}
+
+.incluso-lista li:first-child {
+  padding-top: 0;
+}
+
+.incluso-lista svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.2rem;
+  color: var(--gelo);
+}
+
+.incluso-lista strong,
+.incluso-parte strong {
+  display: block;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.incluso-lista div > span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  color: rgb(245 247 250 / 0.8);
+}
+
+.incluso-parte {
+  padding-top: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.incluso-parte .ph {
+  display: inline-block;
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 900px) {
+  .familia-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(3rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+}
+/* === FIM: PARA A FAMÍLIA === */
+
+
 /* === 11. SEÇÃO: PORTFÓLIO ================================================ */
 .portfolio {
   background:
@@ -2766,6 +2818,54 @@ html:not(.js) .vitrine-controles {
   aspect-ratio: auto;
 }
 
+/* As células são mais baixas que as fotos: o corte preserva o alto, onde fica o rosto */
+.galeria .midia img {
+  object-position: 50% 6%;
+}
+
+/* Celular: a grade vira uma fileira de altura única que se arrasta para o lado.
+   O que já tem foto ou capa vem antes das vagas. */
+@media (max-width: 699px) {
+  .galeria {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: calc(var(--margem) * -1);
+    padding-inline: var(--margem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--margem);
+    scrollbar-width: none;
+  }
+
+  .galeria::-webkit-scrollbar {
+    display: none;
+  }
+
+  .obra {
+    flex: none;
+    width: 258px;
+    scroll-snap-align: start;
+  }
+
+  .obra-larga {
+    width: min(80vw, 330px);
+  }
+
+  .obra-alta {
+    width: 190px;
+  }
+
+  .galeria .midia {
+    flex: none;
+    height: 330px;
+  }
+
+  .obra:has(> .midia > img) {
+    order: -1;
+  }
+}
+
 .obra figcaption {
   display: flex;
   justify-content: space-between;
@@ -2843,6 +2943,49 @@ html:not(.js) .vitrine-controles {
   color: var(--texto-2);
 }
 
+/* Celular e tablet: os passos num bloco só, com o número ao lado do texto */
+@media (max-width: 859px) {
+  .passos {
+    gap: 0;
+    margin-top: 2.25rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-card);
+    background: linear-gradient(180deg, rgb(86 15 26 / 0.3), transparent 60%), var(--preto);
+  }
+
+  .passo {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    column-gap: 1rem;
+    padding: 1.35rem 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .passo + .passo {
+    border-top: 1px solid var(--linha);
+  }
+
+  .passo:hover {
+    transform: none;
+  }
+
+  .passo-num {
+    grid-row: 1 / span 2;
+    margin: 0;
+    font-size: 2.9rem;
+  }
+
+  .passo h3 {
+    font-size: 1.15rem;
+  }
+
+  .passo p {
+    margin-top: 0.4rem;
+  }
+}
+
 .turmas-secao {
   background:
     radial-gradient(34% 30% at 100% 40%, rgb(86 15 26 / 0.4), transparent 100%),
@@ -2856,13 +2999,68 @@ html:not(.js) .vitrine-controles {
   letter-spacing: -0.035em;
 }
 
-.vitrine-turmas {
-  margin-top: 1.25rem;
+/* Horário se compara lado a lado: grade no computador, lista compacta no celular e no tablet */
+.turmas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.25rem;
 }
 
 .turmas .cartao {
-  width: min(78vw, 300px);
-  min-height: 300px;
+  width: auto;
+}
+
+@media (min-width: 900px) {
+  .turmas .cartao {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 899px) {
+  .turmas {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .turmas .cartao {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.35rem 1rem;
+    padding: 1.2rem 1.25rem;
+  }
+
+  .turmas .selo,
+  .turmas .cartao-acao {
+    grid-column: 1 / -1;
+  }
+
+  .turmas .selo {
+    justify-self: start;
+  }
+
+  .turmas h3 {
+    font-size: 1.45rem;
+  }
+
+  .turmas .cartao-texto {
+    grid-column: 1;
+    font-size: 0.88rem;
+  }
+
+  .turmas .cartao-base {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+    margin: 0;
+    padding: 0;
+    text-align: right;
+  }
+
+  .turmas .cartao-acao {
+    margin-top: 0.6rem;
+    padding-top: 0.75rem;
+  }
 }
 
 .turma-quando {

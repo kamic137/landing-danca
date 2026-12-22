@@ -1,5 +1,5 @@
 /* =========================================================================
-   LANDING PAGE: [NOME DA DANÇARINA]
+   LANDING PAGE: Julia Limzz
    Interações em JavaScript puro, sem dependências (os ícones ficam num sprite SVG no HTML)
 
    Índice
@@ -23,16 +23,19 @@
 
 /* === 0. CONFIG =========================================================== */
 const CONFIG = {
-  // [PREENCHER] Número com DDI + DDD, só dígitos. Ex.: 5511987654321
-  whatsapp: '5500000000000',
+  // Número com DDI + DDD, só dígitos
+  whatsapp: '5527998731682',
 
-  // Mensagens que já chegam escritas no WhatsApp. Use {chave} para inserir dados.
+  // Mensagens que já chegam escritas no WhatsApp. Use {chave} para inserir dados
+  // e \n para pular linha. As linhas que terminam em ":" ou "?" são para a pessoa
+  // completar: poucas e curtas, só o que evita a primeira ida e volta.
   mensagens: {
     padrao: 'Olá! Vi seu site e quero saber mais sobre as aulas de dança.',
-    agendar: 'Olá! Vi seu site e quero agendar uma aula experimental.',
-    experimental: 'Olá! Vi seu site e quero agendar uma aula experimental ({servico}).',
-    orcamento: 'Olá! Vi seu site e quero um orçamento de {servico}.',
-    turma: 'Olá! Vi seu site e quero reservar uma vaga na turma de {servico}. Ainda tem vaga?',
+    agendar: 'Olá! Vi seu site e quero agendar uma aula experimental.\n\nEstilo (forró, samba raiz ou FitDance): \nJá dancei antes? \nMelhor dia e horário: ',
+    experimental: 'Olá! Vi seu site e quero agendar uma aula experimental ({servico}).\n\nO que quero aprender: \nJá dancei antes? \nMelhor dia e horário: ',
+    debutante: 'Olá! Vi seu site e quero um orçamento de coreografia para debutante.\n\nData da festa: \nCidade e local: \nQuantas pessoas vão dançar: \nMúsica (se já tiver): ',
+    orcamento: 'Olá! Vi seu site e quero um orçamento de {servico}.\n\nData: \nCidade e local: \nTipo de evento e número de pessoas: ',
+    turma: 'Olá! Vi seu site e quero reservar uma vaga na turma de {servico}. Ainda tem vaga?\n\nJá dancei antes? ',
     duvida: 'Olá! Vi seu site e tenho uma dúvida:',
     servico: 'Olá! Vi seu site e quero saber valores e horários de: {servico}.'
   }
@@ -283,6 +286,7 @@ bloco('menu lateral', () => {
       const lista = document.getElementById(abre.getAttribute('aria-controls'));
       const vaiAbrir = abre.getAttribute('aria-expanded') !== 'true';
       abre.setAttribute('aria-expanded', String(vaiAbrir));
+      delete abre.closest('.lateral-grupo').dataset.auto;   // escolha da pessoa: o bloco 4 não mexe mais
       if (lista) lista.classList.toggle('aberta', vaiAbrir);
       return;
     }
@@ -364,27 +368,42 @@ bloco('menu ativo', () => {
     porId.get(id).push(link);
   });
 
+  // Fecha a marca anterior. Uma lista que abriu sozinha também fecha sozinha
+  // (data-auto); a que a pessoa abriu no botão fica como ela deixou.
+  let atual = null;
+  function limpar() {
+    atual = null;
+    links.forEach(link => {
+      link.classList.remove('ativo');
+      link.removeAttribute('aria-current');
+      const grupo = link.closest('.lateral-grupo');
+      if (grupo && 'auto' in grupo.dataset) mostrarSub(grupo, false);
+    });
+  }
+
+  function mostrarSub(grupo, mostrar) {
+    const abre = grupo.querySelector('.lateral-abre');
+    const lista = grupo.querySelector('.lateral-sub');
+    if (!abre || !lista) return;
+    if (mostrar === (abre.getAttribute('aria-expanded') === 'true')) return;
+    abre.setAttribute('aria-expanded', String(mostrar));
+    lista.classList.toggle('aberta', mostrar);
+    if (mostrar) grupo.dataset.auto = '';
+    else delete grupo.dataset.auto;
+  }
+
   const observadorSecoes = new IntersectionObserver(entradas => {
-    entradas.forEach(entrada => {
-      const atuais = porId.get(entrada.target.id);
-      if (!atuais || !entrada.isIntersecting) return;
-      links.forEach(l => {
-        l.classList.remove('ativo');
-        l.removeAttribute('aria-current');
-      });
-      atuais.forEach(link => {
-        link.classList.add('ativo');
-        link.setAttribute('aria-current', 'location');
-        const grupo = link.closest('.lateral-grupo');
-        if (grupo) {
-          const abre = grupo.querySelector('.lateral-abre');
-          const lista = grupo.querySelector('.lateral-sub');
-          if (abre && lista) {
-            abre.setAttribute('aria-expanded', 'true');
-            lista.classList.add('aberta');
-          }
-        }
-      });
+    // Primeiro quem saiu, depois quem entrou: no hero e nas seções sem link nada fica marcado
+    if (entradas.some(e => !e.isIntersecting && e.target.id === atual)) limpar();
+    const nova = entradas.filter(e => e.isIntersecting).pop();
+    if (!nova) return;
+    limpar();
+    atual = nova.target.id;
+    porId.get(atual).forEach(link => {
+      link.classList.add('ativo');
+      link.setAttribute('aria-current', 'location');
+      const grupo = link.closest('.lateral-grupo');
+      if (grupo) mostrarSub(grupo, true);
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
 
@@ -401,6 +420,7 @@ bloco('portfólio', () => {
   const botoes = document.querySelectorAll('.filtro');
   const itens = document.querySelectorAll('.obra');
   const status = document.getElementById('galeriaStatus');
+  const galeria = document.getElementById('galeria');
   if (!botoes.length) return;
 
   botoes.forEach(botao => {
@@ -408,6 +428,7 @@ bloco('portfólio', () => {
       const filtro = botao.dataset.filtro;
       botoes.forEach(b => b.setAttribute('aria-pressed', String(b === botao)));
 
+      if (galeria) galeria.scrollLeft = 0;   // no celular é uma fileira: volta ao começo
       let visiveis = 0;
       itens.forEach(item => {
         const categorias = (item.dataset.categoria || '').split(/\s+/);
