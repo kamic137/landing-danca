@@ -1,5 +1,5 @@
 /* =========================================================================
-   LANDING PAGE: [NOME DA DANÇARINA]
+   LANDING PAGE: Julia Limzz
    Interações em JavaScript puro, sem dependências (os ícones ficam num sprite SVG no HTML)
 
    Índice

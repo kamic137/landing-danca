@@ -1,4 +1,4 @@
-# Landing page: [NOME DA DANÇARINA]
+# Landing page: Julia Limzz
 
 Landing page de divulgação de uma dançarina e professora de forró, samba raiz e FitDance
 (só o FitDance com certificado), com uma página extra para coreografias de debutantes.
@@ -165,12 +165,12 @@ só o texto. Para achar tudo de uma vez: busque por `[` no `index.html` e no `de
    preferido, data da festa). Todo link com `data-wa="chave"` usa a mensagem daquela
    chave; `experimental`, `orcamento` e `turma` encaixam o texto de `data-wa-servico`, e
    `debutante` é a do orçamento de 15 anos.
-2. **Nome, cidade e domínio**: `<title>`, metas de SEO e Open Graph, JSON-LD, pílula do
-   header, menu lateral (perfil), tela de carregamento, linha acima do título do
-   hero, assinatura do hero e rodapé, nas duas páginas. Enquanto o domínio estiver
-   `[SEU-DOMINIO.com.br]`, o Lighthouse marca o `canonical` como inválido (é o único ponto
-   que tira a nota de SEO de 100). O domínio também vai no `sitemap.xml`, no `robots.txt`
-   (tire o `#` da linha do sitemap) e o nome no `<title>` da `404.html`.
+2. **Cidade e domínio** (o nome, Julia Limzz, já está em todos os lugares): `[CIDADE]` e
+   `[CIDADE/REGIÃO]` aparecem no `<title>`, nas metas de SEO e Open Graph, no JSON-LD, na
+   linha acima do título do hero, no menu lateral, na assinatura do hero e no rodapé, nas
+   duas páginas. Enquanto o domínio estiver `[SEU-DOMINIO.com.br]`, o Lighthouse marca o
+   `canonical` como inválido (é o único ponto que tira a nota de SEO de 100). O domínio
+   também vai no `sitemap.xml` e no `robots.txt` (tire o `#` da linha do sitemap).
 3. **Palavra gigante do hero**: "dança" na principal e "festa" na de debutantes
    (`.hero-marca`). Pode virar o nome artístico, se for curto (até 6 ou 7 letras).
 4. **Oferta da primeira aula**: garantias do hero (`.hero-garantias`), mini-card da tela
