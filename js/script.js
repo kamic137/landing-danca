@@ -553,18 +553,31 @@ bloco('whatsapp flutuante', () => {
    Vídeo que toca sozinho precisa de um jeito de parar (WCAG 2.2.2), como o
    botão de pausa do vídeo de abertura da Ailey Extension. O botão é criado
    aqui para qualquer <video> dentro de um elemento com data-pausa (a tela
-   do celular, por exemplo). Com "reduzir movimento" ligado no sistema, o
-   vídeo nem começa: fica parado na capa. */
+   do celular, por exemplo). Vídeo com data-ao-ver só carrega e toca quando
+   aparece na tela, e para quando sai. Com "reduzir movimento" ou economia de
+   dados, ele nem começa: fica na capa até a pessoa apertar o botão. */
 bloco('vídeos com pausa', () => {
   const icones = {
     pausar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>',
     tocar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>'
   };
 
+  const soNoClique = movimentoReduzido || Boolean(navigator.connection && navigator.connection.saveData);
+
+  const aoVer = new IntersectionObserver(entradas => {
+    entradas.forEach(({ target, isIntersecting }) => {
+      if (target.dataset.parado) return;   // a pessoa pausou: não recomeça sozinho
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: 0.35 });
+
   document.querySelectorAll('[data-pausa] video').forEach(video => {
-    if (movimentoReduzido) {
+    video.controls = false;   // os controles do navegador são a reserva para quando não há JS
+    if (soNoClique) {
       video.autoplay = false;
       video.pause();
+      video.dataset.parado = '1';
     }
 
     const botao = document.createElement('button');
@@ -578,14 +591,20 @@ bloco('vídeos com pausa', () => {
     };
 
     botao.addEventListener('click', () => {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
+      if (video.paused) {
+        delete video.dataset.parado;
+        video.play().catch(() => {});
+      } else {
+        video.dataset.parado = '1';
+        video.pause();
+      }
     });
     video.addEventListener('play', atualizar);
     video.addEventListener('pause', atualizar);
 
     atualizar();
     video.closest('[data-pausa]').appendChild(botao);
+    if (video.hasAttribute('data-ao-ver')) aoVer.observe(video);
   });
 });
 

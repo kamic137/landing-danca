@@ -1947,6 +1947,13 @@ div.midia {
   height: 16px;
 }
 
+/* No celular desenhado o botão fica abaixo do recorte da câmera; nos outros vídeos, no canto de baixo */
+.midia .video-pausa {
+  top: auto;
+  bottom: 0.75rem;
+  right: 0.75rem;
+}
+
 
 /* === 08. SEÇÃO: SOBRE MIM + BENTO 2x2 ==================================== */
 .sobre-grade {
@@ -2734,6 +2741,26 @@ html:not(.js) .vitrine-controles {
 /* === FIM: PARA A FAMÍLIA === */
 
 
+/* === 10c. SEÇÃO: A VALSA (debutantes.html) =============================== */
+.valsa-grade {
+  display: grid;
+  gap: 2rem;
+}
+
+.valsa .midia {
+  border-radius: var(--raio-card);
+}
+
+@media (min-width: 900px) {
+  .valsa-grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+}
+/* === FIM: A VALSA === */
+
+
 /* === 11. SEÇÃO: PORTFÓLIO ================================================ */
 .portfolio {
   background:
@@ -2823,6 +2850,11 @@ html:not(.js) .vitrine-controles {
   object-position: 50% 6%;
 }
 
+/* Na valsa o casal fica um pouco à esquerda do centro */
+.galeria .obra-larga video {
+  object-position: 44% 50%;
+}
+
 /* Celular: a grade vira uma fileira de altura única que se arrasta para o lado.
    O que já tem foto ou capa vem antes das vagas. */
 @media (max-width: 699px) {
@@ -2861,7 +2893,7 @@ html:not(.js) .vitrine-controles {
     height: 330px;
   }
 
-  .obra:has(> .midia > img) {
+  .obra:has(> .midia > :is(img, video)) {
     order: -1;
   }
 }
@@ -3787,7 +3819,8 @@ body.menu-aberto .wa-flutuante {
       animation-range: cover;
     }
 
-    .fx :is(.midia, .moldura) > :is(img, video) {
+    /* Só fotos: o zoom cortaria os pés de quem dança e deixaria o vídeo menos nítido */
+    .fx :is(.midia, .moldura) > img {
       animation: foto-profundidade linear both;
       animation-timeline: view();
       animation-range: cover;

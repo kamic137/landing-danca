@@ -15,8 +15,11 @@
 /js/*
   Cache-Control: public, max-age=86400
 
-# Imagens mudam pouco: 30 dias
+# Imagens e vídeos mudam pouco: 30 dias
 /img/*
+  Cache-Control: public, max-age=2592000
+
+/video/*
   Cache-Control: public, max-age=2592000
 
 /favicon.svg
